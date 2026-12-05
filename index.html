@@ -1,137 +1,97 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Engineering portfolio of Colin Hall — medical devices, robotics, computer vision, and bioengineering research.">
-<title>Colin Hall | Bioengineering & Device Design</title>
+<meta name="description" content="Colin Hall's projects in bioengineering, medical devices, and computing.">
+<title>Colin Hall | Engineering Projects</title>
 <style>
-:root { --bg:#0b1016; --panel:#131d27; --panel2:#182530; --ink:#f1f5f2; --muted:#a0b0b7; --line:#2b3d48; --accent:#b8f5bd; --accent2:#9cdbf5; --orange:#f5ce95; --radius:20px; --max:1160px; }
-* { box-sizing:border-box; }
-html { scroll-behavior:smooth; }
-body { margin:0; color:var(--ink); background:var(--bg); font-family:Inter, ui-sans-serif, system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.6; }
-a { color:inherit; text-decoration:none; }
-button { font:inherit; }
-.container { width:min(var(--max),calc(100% - 44px)); margin:auto; }
-header { z-index:20; position:sticky; top:0; background:#0b1016ec; backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
-header .container { display:flex; align-items:center; justify-content:space-between; gap:15px; min-height:74px; }
-.wordmark { font-weight:800; letter-spacing:-.03em; font-size:19px; }
-.wordmark small { display:block; font-size:10px; font-weight:600; letter-spacing:.18em; color:var(--muted); margin-top:-5px; }
-nav {display:flex; gap:25px; align-items:center;}
-nav a {font-size:13px; font-weight:600; color:#d8e5e5;}
-nav a:hover, a.textlink:hover {color:var(--accent);}
-.navcta {border:1px solid #8ebca6; border-radius:30px; padding:9px 16px;}
-.hero { padding:90px 0 85px; overflow:hidden; border-bottom:1px solid var(--line); }
-.hero-grid { display:grid; grid-template-columns:1.15fr .85fr; align-items:center; gap:42px; }
-.eyebrow {display:inline-flex; gap:9px; align-items:center; color:var(--accent); letter-spacing:.19em; text-transform:uppercase; font-size:11px; font-weight:800; margin-bottom:20px; }
-.eyebrow::before {content:""; width:24px; height:1px; background:var(--accent);}
-h1 {font-size:clamp(46px,6.1vw,88px); line-height:1.02; letter-spacing:-.07em; margin:0 0 27px; max-width:780px;}
-h1 em { color:var(--accent); font-style:normal; }
-.lede {font-size:18px; line-height:1.75; color:#beccd0; max-width:640px; margin-bottom:29px;}
-.pills {display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 28px;}
-.pill {color:#c0d5d5; border:1px solid var(--line); border-radius:100px; padding:5px 10px; font-size:12px;}
-.actions {display:flex;gap:13px;flex-wrap:wrap;}
-.btn {display:inline-flex; align-items:center;justify-content:center; padding:13px 19px; font-weight:750; font-size:13px; border-radius:8px; background:var(--accent);color:#0d231b; border:1px solid var(--accent);}
-.btn.secondary {background:transparent;color:var(--ink);border-color:#5c7d82;}
-.hero-viz { min-height:440px; border:1px solid #35545b; border-radius:28px; position:relative; background:radial-gradient(circle at 75% 30%,#2e526250,transparent 55%),linear-gradient(155deg,#11212b,#132b30 55%,#0b151c); overflow:hidden; }
-.hero-viz::before {content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px); background-size:27px 27px;}
-.hero-viz .ring {position:absolute;top:16%;left:22%;width:58%;aspect-ratio:1;border:1px solid #9fe2c9;border-radius:50%;box-shadow:0 0 0 28px #b3f8c011,0 0 0 58px #b3f8c00a;}
-.hero-viz .ring::before {content:"";position:absolute;inset:22%;border:1px dashed #9dd7e0a1;border-radius:50%;}
-.hero-viz .ring::after {content:"+";position:absolute;inset:36%;border:1px solid var(--accent);border-radius:12px;display:grid;place-items:center;font-size:60px;color:var(--accent);font-weight:200;transform:rotate(-12deg);}
-.corner {position:absolute;font-size:11px;letter-spacing:.14em;color:#b2dad4;font-weight:750;}
-.corner.tl {top:25px;left:26px;}.corner.br {bottom:26px;right:26px;text-align:right;}
-.viz-card {position:absolute;left:24px;bottom:25px;max-width:225px;background:#0c171fcf;border:1px solid #49646f;border-radius:11px;padding:13px 16px;font-size:12px;color:#c9dddd;backdrop-filter:blur(10px);}
-.viz-card strong {display:block;color:var(--accent);font-size:14px;}
-section {scroll-margin-top:80px;}
-.section {padding:86px 0;}
-.section-head {display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:28px;}
-.kicker {font-size:11px;text-transform:uppercase;letter-spacing:.19em;color:var(--accent);font-weight:800;}
-h2 {font-size:clamp(31px,4vw,51px);line-height:1.08;letter-spacing:-.045em;margin:9px 0;}
-.section-intro {color:var(--muted);max-width:575px;font-size:15px;margin:0;}
-.filters {display:flex;flex-wrap:wrap;gap:9px;margin:27px 0 28px;}
-.filter {background:transparent;color:#c5d2d6;border:1px solid #45606b;border-radius:50px;padding:8px 16px;cursor:pointer;font-size:12px;font-weight:750;}
-.filter[aria-pressed="true"] {background:var(--accent);border-color:var(--accent);color:#102821;}
-.cards {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;}
-.project {display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:17px;overflow:hidden;background:var(--panel);transition:border-color .2s,transform .2s;}
-.project:hover {border-color:#638c8e;transform:translateY(-3px);}
-.project[hidden]{display:none;}
-.thumb {min-height:200px;position:relative;background:radial-gradient(circle at 75% 20%,#abd2c72a,transparent 35%),linear-gradient(140deg,#27414b,#162834);display:flex;align-items:center;justify-content:center;overflow:hidden;}
-.thumb::before {content:"";position:absolute;width:210px;height:210px;transform:rotate(24deg);border:1px solid #99f1be60;border-radius:28px;box-shadow:0 0 0 18px #91c6d00c,0 0 0 38px #91c6d009;}
-.thumb .glyph {font-size:20px; font-weight:750; letter-spacing:-.03em; color:#e2ffef; z-index:1;border:1px solid #bfd7dd6b;background:#0e1b24d9;border-radius:10px;padding:15px 19px;box-shadow:0 20px 60px #08101f77;text-align:center;max-width:85%;}
-.thumb .media {position:absolute;bottom:12px;right:14px;font-size:9px;text-transform:uppercase;letter-spacing:.13em;color:#c4d9d7;z-index:1;}
-.thumb.blue {background:linear-gradient(135deg,#1a3f5d,#10252e);}.thumb.orange{background:linear-gradient(135deg,#52412e,#182a33);}.thumb.green{background:linear-gradient(135deg,#204938,#1b2936);}
-.project-body{padding:22px;display:flex;flex-direction:column;flex:1;}
-.project .meta {text-transform:uppercase;letter-spacing:.12em;color:#a6d4c6;font-size:10px;font-weight:800;}
-h3 {font-size:22px;letter-spacing:-.03em;line-height:1.2;margin:11px 0;}
-.project p {color:#b0c2c9;font-size:13px;line-height:1.7;flex:1;margin:0 0 16px;}
-.chips {display:flex;gap:6px;flex-wrap:wrap;}
-.chip {background:#20323b;border-radius:5px;padding:4px 7px;color:#d8e2e5;font-size:10px;font-weight:700;}
-.project-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:17px;margin-top:18px;font-size:12px;color:#b9e2d3;font-weight:700;}
-.project-footer .stage{color:var(--muted);font-weight:500;}
-.deeps{background:#111a22;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
-.case{display:grid;grid-template-columns:1fr .75fr;gap:38px;padding:34px 0;border-top:1px solid var(--line);}
-.case h3{font-size:30px;margin:5px 0 16px;}
-.case .paragraph{font-size:14px;color:#b6c8cd;max-width:610px;}
-.case .paragraph strong{color:var(--ink);}
-.case .evidence{background:#182530;border:1px solid #34515a;border-radius:16px;padding:22px;align-self:start;}
-.case .evidence h4 {font-size:13px;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;margin:0 0 12px;}
-.case .evidence p{color:#c5d6d9;font-size:13px;margin:0 0 14px;}
-.case .evidence p:last-child{margin:0;}
-.trail {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:26px 0;}
-.trail article{padding:21px;background:var(--panel);border:1px solid var(--line);border-radius:14px;}
-.trail .number{color:var(--accent);font-weight:800;font-size:11px;letter-spacing:.14em;}
-.trail h3{font-size:17px;margin:14px 0 8px;}.trail p{font-size:12px;color:var(--muted);margin:0;}
-.mini {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:26px;}
-.mini article{border:1px solid var(--line);padding:21px;border-radius:13px;background:var(--panel);}
-.mini h3{font-size:17px;margin:4px 0 8px;}.mini p{color:var(--muted);font-size:13px;margin:0;}
-.about{display:grid;grid-template-columns:1.2fr .8fr;gap:55px;}
-.about p{color:#b9c9cc;font-size:15px;}
-.skillbox{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:24px;}
-.skillbox h3{font-size:16px;}
-.skillbox .group{margin-bottom:16px;font-size:12px;color:#b6c4cc;}
-.skillbox .group strong{display:block;color:var(--ink);margin-bottom:5px;}
-.contact {padding:65px 0;border-top:1px solid var(--line);background:#142128;}
-.contact h2{max-width:760px;}
-.contact p{max-width:600px;color:#c1d0d4;margin-bottom:25px;}
-footer{padding:24px 0;color:#8fa2aa;font-size:11px;border-top:1px solid var(--line);}
-footer .container{display:flex;justify-content:space-between;gap:20px;}
-.note{font-size:12px;color:#9eb5bb;border-left:2px solid #7dc5a7;padding-left:14px;}
-@media(max-width:900px){.hero-grid,.case,.about{grid-template-columns:1fr}.hero-viz{min-height:320px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.trail{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.container{width:min(var(--max),calc(100% - 28px))}.hero{padding:55px 0}.section{padding:57px 0}.cards,.mini{grid-template-columns:1fr}.section-head{display:block}.hero-viz{min-height:280px}.trail{grid-template-columns:1fr 1fr}nav{gap:10px}nav a{font-size:11px}nav .secondary-nav{display:none}header .container{min-height:65px}.wordmark{font-size:16px}h1{font-size:clamp(42px,12vw,60px)}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+  :root { color-scheme: light dark; --ink: #1f2328; --paper: #fff; --muted: #59636e; --rule: #d1d9e0; --link: #0969da; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #e6edf3; --paper: #0d1117; --muted: #a0abb8; --rule: #30363d; --link: #79b8ff; }
+  }
+  body { max-width: 48rem; margin: 3rem auto; padding: 0 1.25rem; color: var(--ink); background: var(--paper); font: 1rem/1.6 system-ui, sans-serif; overflow-wrap: anywhere; }
+  h1, h2, h3 { line-height: 1.25; }
+  h1 { margin: 0 0 .35rem; font-size: 2rem; }
+  h2 { border-bottom: 1px solid var(--rule); padding-bottom: .35rem; margin-top: 2.15rem; font-size: 1.4rem; }
+  h3 { margin: 1.45rem 0 .25rem; font-size: 1.05rem; }
+  p { margin: .5rem 0 .85rem; }
+  li { margin: .35rem 0; }
+  ul { padding-left: 1.35rem; }
+  a { color: var(--link); text-underline-offset: .12em; }
+  .meta { color: var(--muted); font-size: .9rem; }
+  .meta code { font-family: ui-monospace, monospace; font-size: .9em; }
+  footer { margin-top: 2.5rem; padding-top: .7rem; border-top: 1px solid var(--rule); }
+  @media (max-width: 40rem) { body { margin: 1.75rem auto; } }
 </style>
 </head>
-<body>
-<header><div class="container"><a class="wordmark" href="#top">COLIN HALL<small>ENGINEERING PORTFOLIO</small></a><nav aria-label="Main navigation"><a href="#projects">Projects</a><a class="secondary-nav" href="#case-studies">Case studies</a><a class="secondary-nav" href="#about">About</a><a class="navcta" href="mailto:hallco@engineering.upenn.edu">Contact</a></nav></div></header>
-<main id="top">
-<section class="hero"><div class="container hero-grid"><div><div class="eyebrow">Bioengineering · University of Pennsylvania</div><h1>Engineering at the intersection of <em>medicine and motion.</em></h1><p class="lede">I design and investigate medical technologies, robotic systems, and computational tools—turning complex problems into working prototypes, testable models, and better engineering decisions.</p><div class="pills"><span class="pill">Medical devices</span><span class="pill">Biomechanics</span><span class="pill">Robotics</span><span class="pill">Computer vision</span><span class="pill">Biomedical research</span></div><div class="actions"><a class="btn" href="#projects">Explore selected work ↓</a><a class="btn secondary" href="https://github.com/Chall523" target="_blank" rel="noopener">GitHub ↗</a></div></div><div class="hero-viz" role="img" aria-label="Illustration of sensing and control, not a prototype photograph"><div class="ring"></div><span class="corner tl">CURRENT FOCUS / 2026</span><span class="corner br">SENSING · CONTROLS<br>HUMAN-CENTERED DESIGN</span><div class="viz-card"><strong>From sensors to testable prototypes</strong>Wearable sensing, close-range vision, and embedded control.</div></div></div></section>
-<section class="section" id="projects"><div class="container"><div class="section-head"><div><div class="kicker">Selected work</div><h2>Projects & prototypes</h2></div><p class="section-intro">An evolving collection of clinical-device design, mechanical prototypes, computer vision, software, and experimental bioengineering work. Project stages are labeled so concepts are not presented as validated products.</p></div><div class="filters" role="group" aria-label="Filter projects"><button class="filter" data-filter="all" aria-pressed="true">All projects</button><button class="filter" data-filter="device" aria-pressed="false">Devices & robotics</button><button class="filter" data-filter="software" aria-pressed="false">Software & AI</button><button class="filter" data-filter="lab" aria-pressed="false">Lab & research</button></div><div class="cards" id="project-grid">
-<article class="project" data-category="device"><div class="thumb green"><span class="glyph">SMART-Cuff<br>Shoulder rehabilitation</span></div><div class="project-body"><div class="meta">2026 · BE 4950 · Medical device</div><h3>SMART-Cuff</h3><p>Our team built a sensor-enabled rotator cuff brace prototype with motion, muscle activity, and temperature sensing. I designed laser-cut electronics enclosures and tested how sensor placement affects temperature readings.</p><div class="chips"><span class="chip">IMU</span><span class="chip">Wearables</span><span class="chip">Thermistor</span><span class="chip">Rehabilitation</span></div><div class="project-footer"><a class="textlink" href="#case-smartcuff">Read case study ↗</a><span class="stage">Prototype testing</span></div></div></article>
-<article class="project" data-category="device"><div class="thumb orange"><span class="glyph">Precision gripper<br>Force-sensitive grasp</span></div><div class="project-body"><div class="meta">2026 · BE 5700 · Robotics</div><h3>Fragile-Object Robotic Gripper</h3><p>Our team prototyped a gripper for soft water beads. I iterated the mechanism CAD and tested a close-range camera workflow for tracking the bead outline during grasping.</p><div class="chips"><span class="chip">CAD</span><span class="chip">Servo control</span><span class="chip">FSR</span><span class="chip">Computer vision</span></div><div class="project-footer"><a class="textlink" href="#case-gripper">Read case study ↗</a><span class="stage">Prototype testing</span></div></div></article>
-<article class="project" data-category="software"><div class="thumb blue"><span class="glyph">PEEKABOT<br>Target recovery</span></div><div class="project-body"><div class="meta">2026 · CIS 5810 · Computer vision</div><h3>Peekabot</h3><p>Our team built a perception prototype for tracking a selected person through occlusion and re-entry. I designed failure-case trials and prepared an estimated-scale scene reconstruction for testing.</p><div class="chips"><span class="chip">Python</span><span class="chip">YOLO</span><span class="chip">Tracking</span><span class="chip">Testing</span></div><div class="project-footer"><a class="textlink" href="#case-peekabot">Read case study ↗</a><span class="stage">Tracking + scene integration</span></div></div></article>
-<article class="project" data-category="software"><div class="thumb green"><span class="glyph">Diabetes discharge<br>Education assistant</span></div><div class="project-body"><div class="meta">2026 · BE 5280 · Digital health</div><h3>Diabetes Education Assistant</h3><p>DIAlogue is a team proof of concept for diabetes education after discharge. We bench-tested common questions and predefined rules for flagging urgent or uncertain cases; it was not evaluated for clinical use.</p><div class="chips"><span class="chip">Clinical discovery</span><span class="chip">RAG concept</span><span class="chip">Safety logic</span><span class="chip">UX</span></div><div class="project-footer"><span class="textlink">Prototype / bench testing</span><span class="stage">Not clinically validated</span></div></div></article>
-<article class="project" data-category="device"><div class="thumb blue"><span class="glyph">Closed-loop<br>Thermal control</span></div><div class="project-body"><div class="meta">2026 · BE 5700 · Embedded systems</div><h3>Closed-Loop Heater Controller</h3><p>Built and tuned an Arduino-based heating rig using analog temperature sensing and MOSFET-driven PWM. Compared proportional control with PI control to address steady-state error.</p><div class="chips"><span class="chip">Arduino</span><span class="chip">Feedback control</span><span class="chip">Electronics</span></div><div class="project-footer"><span class="textlink">Hardware experiment</span><span class="stage">Built & tested</span></div></div></article>
-<article class="project" data-category="device"><div class="thumb orange"><span class="glyph">Human–machine<br>Biointerface</span></div><div class="project-body"><div class="meta">2025–26 · BE MAD · Biointerface</div><h3>EMG & Biohybrid Control Interfaces</h3><p>Developed physiological-signal interfaces for motor control, including a muscle-operated robotic game concept and experiments translating sensor inputs into movement.</p><div class="chips"><span class="chip">EMG</span><span class="chip">Signal processing</span><span class="chip">Motor control</span></div><div class="project-footer"><span class="textlink">Course experiments</span><span class="stage">Team-based work</span></div></div></article>
-<article class="project" data-category="lab"><div class="thumb green"><span class="glyph">Paper microfluidics<br>Channel design</span></div><div class="project-body"><div class="meta">2026 · BE 3100 · Microfluidics</div><h3>Paper Microfluidic Chip</h3><p>Fabricated microchannels and characterized fluid transport across different channel widths. Used microscope imaging, contact-angle testing, replicated flow trials, and transport models to inform a multi-branch design.</p><div class="chips"><span class="chip">Fabrication</span><span class="chip">Fluid mechanics</span><span class="chip">Microscopy</span></div><div class="project-footer"><span class="textlink">Design + results</span><span class="stage">Fabricated & tested</span></div></div></article>
-<article class="project" data-category="software"><div class="thumb blue"><span class="glyph">OptiLift<br>Fitness analytics</span></div><div class="project-body"><div class="meta">2024 · ENGR 1050 · Software</div><h3>OptiLift</h3><p>A Python desktop application combining workout and nutrition logs with statistical analysis, performance trends, regression-based forecasts, and interactive visualizations.</p><div class="chips"><span class="chip">Python</span><span class="chip">pandas</span><span class="chip">Tkinter</span><span class="chip">Statistics</span></div><div class="project-footer"><a class="textlink" href="https://github.com/Chall523/optilift" target="_blank" rel="noopener">View code ↗</a><span class="stage">Completed class project</span></div></div></article>
-<article class="project" data-category="lab"><div class="thumb orange"><span class="glyph">FES response<br>Characterization</span></div><div class="project-body"><div class="meta">2025 · BE 3090 · Neuroengineering</div><h3>Electrical Stimulation Response Mapping</h3><p>Characterized how stimulus frequency and amplitude affected movement in an experimental cockroach-leg preparation, documenting biological variability and open-loop control limitations.</p><div class="chips"><span class="chip">FES</span><span class="chip">Video analysis</span><span class="chip">Experimental design</span></div><div class="project-footer"><span class="textlink">Scientific investigation</span><span class="stage">Completed report</span></div></div></article>
-<article class="project" data-category="lab"><div class="thumb blue"><span class="glyph">MSK imaging<br>Data analysis</span></div><div class="project-body"><div class="meta">2025–26 · Research · Orthopedics</div><h3>Musculoskeletal Imaging & Fracture Data</h3><p>Worked with MRI segmentation, orthopedic image analysis, and UK Biobank fracture records to investigate structural and population-level aspects of musculoskeletal injury.</p><div class="chips"><span class="chip">MRI</span><span class="chip">Segmentation</span><span class="chip">DXA</span><span class="chip">Data science</span></div><div class="project-footer"><span class="textlink">Research experience</span><span class="stage">Select work pending approval</span></div></div></article>
-<article class="project" data-category="software"><div class="thumb green"><span class="glyph">2D hand pose<br>Heatmap regression</span></div><div class="project-body"><div class="meta">2026 · CIS 5810 · Deep learning</div><h3>Hand Pose Estimation</h3><p>Trained and evaluated a U-Net-style model for 2D hand-keypoint heatmaps, inspecting predictions alongside ground truth to understand failure cases and model limitations.</p><div class="chips"><span class="chip">PyTorch</span><span class="chip">U-Net</span><span class="chip">Keypoints</span></div><div class="project-footer"><span class="textlink">Course model</span><span class="stage">Experimental</span></div></div></article>
-<article class="project" data-category="lab"><div class="thumb orange"><span class="glyph">Gene circuit<br>Transfer functions</span></div><div class="project-body"><div class="meta">2026 · BE 3100 · Synthetic biology</div><h3>Gene-Circuit Modeling</h3><p>Modeled AHL-responsive GFP expression across three engineered strains, comparing measured transfer functions to kinetic models and investigating sources of model mismatch.</p><div class="chips"><span class="chip">GFP</span><span class="chip">Model fitting</span><span class="chip">RMSE</span></div><div class="project-footer"><span class="textlink">Quantitative lab work</span><span class="stage">Completed lab study</span></div></div></article>
-</div></div></section>
-<section class="section deeps" id="case-studies"><div class="container"><div class="kicker">Go beyond project titles</div><h2>Selected case studies</h2><p class="section-intro">What I built, what the tests showed, and what still needs verification.</p>
-<div class="case" id="case-smartcuff"><div><div class="kicker">01 / Wearable medical device</div><h3>SMART-Cuff: monitoring shoulder recovery outside the clinic</h3><p class="paragraph"><strong>The problem.</strong> A rehabilitation brace can support the shoulder after rotator cuff repair, but it does not tell the wearer when they compensate with other movements. Our team explored how a wearable prototype could measure those movements and provide feedback.</p><p class="paragraph"><strong>What we built.</strong> The prototype combines arm and torso motion sensing, EMG, and temperature sensing with an Arduino sender and receiver. I designed press-fit, laser-cut enclosures and worked on the thermistor setup and bench tests.</p><p class="paragraph"><strong>What I learned.</strong> Contact and placement changed the thermistor reading, so a change in signal was not enough to conclude that skin temperature had changed. I documented repeatable placement and verification needs in the team's design history file.</p><p class="paragraph"><strong>What remains unverified.</strong> The bench work informed the measurement design. It did not establish accuracy during daily wear, clinical thresholds, or how well the brace detects compensatory movement.</p></div><aside class="evidence"><h4>Build &amp; test notes</h4><p>Built: Arduino-based sensing and electronics packaging</p><p>Tested: Thermistor response and placement on the bench</p><p>Next: Repeatability against a reference under controlled placement</p><p><em>Status: Penn senior design team prototype; not clinically validated.</em></p></aside></div>
-<div class="case" id="case-gripper"><div><div class="kicker">02 / Robotics & mechanical design</div><h3>A gripper designed for objects that deform under contact</h3><p class="paragraph"><strong>The problem.</strong> Water beads slip or deform under contact. The gripper needs to hold a bead securely without squeezing it harder than necessary.</p><p class="paragraph"><strong>What we built.</strong> Our team prototyped a servo-driven gripper with compliant contact surfaces. I iterated the mechanical CAD and worked on extracting the bead outline from a close-range camera image.</p><p class="paragraph"><strong>What I learned.</strong> The bead contour was usable in a bench example, but apparent width could change even before the jaws made contact. Bead translation, perspective, and partial occlusion can look like compression. That made validating the image-based measurement the next step before using it for feedback.</p><p class="paragraph"><strong>What remains unverified.</strong> Before closing the loop, compare a stationary bead, an uncompressed moving bead, and a known squeeze-and-release. We have not established a repeatable grasp success rate or a reliable compression estimate.</p></div><aside class="evidence"><h4>Build &amp; test notes</h4><p>Built: Gripper mechanism and close-range camera setup</p><p>Observed: Usable bead contour in a bench example</p><p>Next: Separate image artifacts from actual deformation</p><p><em>Status: Penn biomechatronics team prototype; quantitative verification pending.</em></p></aside></div>
-<div class="case" id="case-peekabot"><div><div class="kicker">03 / Computer vision</div><h3>Peekabot: recovering a visual target after it disappears</h3><p class="paragraph"><strong>The problem.</strong> Reacquiring a bounding box after an occlusion does not prove it is the same person. A person re-entering quickly or another person crossing the frame can cause a tracker to switch identities.</p><p class="paragraph"><strong>What I tested.</strong> I developed replay scenarios for occlusion, target absence, a distractor, and re-entry. Those trials separate a recovered target from a fresh detection or an identity switch.</p><p class="paragraph"><strong>What we integrated.</strong> The Studio integration can display the reconstructed point cloud and planning grid alongside a target estimate and its uncertainty. I prepared a doorway scan and checked that the adjacent wall appeared as a continuous obstacle in the reconstruction.</p><p class="paragraph"><strong>What remains unverified.</strong> The scene scale is estimated, and the reconstructed wall does not establish safe clearance or a navigable route. The scan check is separate from end-to-end navigation validation.</p></div><aside class="evidence"><h4>Build &amp; test notes</h4><p>Tested: Occlusion, re-entry, and distractor scenarios</p><p>Prepared: A reconstructed scene and obstacle check</p><p>Next: Verify scene import and recovery behavior end to end</p><p><em>Status: Penn computer vision team project; route validation pending.</em></p></aside></div>
-</div></section>
-<section class="section" id="method"><div class="container"><div class="kicker">How I work</div><h2>From problem to proof</h2><div class="trail"><article><div class="number">01 / UNDERSTAND</div><h3>Define the actual need</h3><p>Read clinical literature, speak with stakeholders, identify constraints, and distinguish observed problems from assumptions.</p></article><article><div class="number">02 / DESIGN</div><h3>Build a testable architecture</h3><p>Translate needs into design inputs, CAD, signal-flow diagrams, circuit schematics, and measurable performance criteria.</p></article><article><div class="number">03 / BUILD</div><h3>Prototype across disciplines</h3><p>Combine physical fabrication, microcontrollers, data pipelines, sensing hardware, and computational models.</p></article><article><div class="number">04 / VALIDATE</div><h3>Learn from the data</h3><p>Calibrate, run controlled experiments, quantify error, document limitations, and revise the next design.</p></article></div></div></section>
-<section class="section" id="more-work" style="border-top:1px solid var(--line)"><div class="container"><div class="kicker">Additional work</div><h2>More laboratory & computational projects</h2><div class="mini"><article><h3>Optical Spectrophotometer</h3><p>Construction, optical measurement, and absorbance calibration against known standards in a bioengineering laboratory project.</p></article><article><h3>Dialysis Mass-Transfer Modeling</h3><p>Calibration and benchtop dialysis experiments used to estimate membrane transfer behavior and test model assumptions.</p></article><article><h3>Neural-Signal Modeling</h3><p>Computational approaches to neural-network activity, parameter sensitivity, and model interpretation.</p></article><article><h3>Robotics Programming & Mentorship</h3><p>Earlier team robotics work including swerve-drive programming, controls, and mentoring student teams.</p></article></div></div></section>
-<section class="section" id="about" style="border-top:1px solid var(--line)"><div class="container about"><div><div class="kicker">About</div><h2>Engineer by training.<br>Clinically driven by curiosity.</h2><p>I study bioengineering at the University of Pennsylvania in an accelerated BSE/MSE pathway, with particular interests in orthopedics, sports medicine, rehabilitation technologies, medical devices, and biologically informed engineering.</p><p>My work spans both physical and computational systems—from sensing and robotic mechanisms to computer vision and quantitative analysis of musculoskeletal imaging. My experience with patient-facing care helps me think critically about usability, workflow, and the gap between technical possibility and actual clinical utility.</p><p>Alongside device work, I participate in biomedical research and translational innovation. For ongoing laboratory projects, I share only information that has been approved for public release.</p></div><aside class="skillbox"><h3>Technical toolkit</h3><div class="group"><strong>Hardware & fabrication</strong>Arduino · Analog electronics · Sensors · Actuators · 3D printing · CAD · Rapid prototyping</div><div class="group"><strong>Modeling & software</strong>Python · MATLAB · PyTorch · Computer vision · Data visualization · Statistical analysis</div><div class="group"><strong>Bioengineering</strong>Biomechanics · Biomedical signals · Microfluidics · Biomaterials · Experimental design</div><div class="group"><strong>Research & design</strong>Clinical need-finding · Literature review · Design controls · Test planning · Iteration</div><p class="note">This is a selected toolkit rather than a claim of expert-level mastery in every method.</p></aside></div></section>
-<section class="contact" id="contact"><div class="container"><div class="kicker">Contact & collaboration</div><h2>Interested in building something that solves a real problem?</h2><p>I’m interested in medical device design, orthopedic rehabilitation, robotics, biomedical innovation, and collaborative engineering projects.</p><div class="actions"><a class="btn" href="mailto:hallco@engineering.upenn.edu">Email me ↗</a><a class="btn secondary" target="_blank" rel="noopener" href="https://github.com/Chall523">GitHub ↗</a></div></div></section>
+<body id="top">
+<header id="about">
+  <h1>Colin Hall</h1>
+  <p>Bioengineering BSE/MSE, University of Pennsylvania</p>
+  <p>I work on medical devices, sensor systems, and computational tools for biomechanics and healthcare.</p>
+  <p><a href="https://github.com/Chall523">GitHub</a> / <a href="mailto:hallco@engineering.upenn.edu">Email</a></p>
+</header>
+<main id="projects">
+  <div id="project-grid">
+  <section id="case-studies" aria-labelledby="devices">
+    <h2 id="devices">Medical devices and hardware</h2>
+    <article aria-labelledby="case-smartcuff">
+      <h3 id="case-smartcuff">SMART-Cuff: rotator cuff rehab brace</h3>
+      <p class="meta">Penn senior design · Team prototype · <code>Arduino</code>, <code>IMU</code>, <code>EMG</code></p>
+      <p>Our team built a brace prototype that records motion, muscle activity, and temperature. I designed press-fit, laser-cut enclosures for the sender and receiver and bench-tested the thermistor.</p>
+      <p>Moving the sensor or changing its contact changed the reading. I documented that in our design history file so we could check repeatability before interpreting the signal as a change in skin temperature. The brace has not been clinically validated.</p>
+    </article>
+    <article aria-labelledby="case-gripper">
+      <h3 id="case-gripper">Robotic gripper for soft objects</h3>
+      <p class="meta">Biomechatronics · Team prototype · <code>CAD</code>, <code>servo control</code>, <code>computer vision</code></p>
+      <p>I iterated the jaw mechanism and worked on camera-based tracking of a water bead during grasping. The camera could pick out the bead, but its apparent width sometimes changed before the jaws touched it. Next test: compare free motion with a known squeeze before using the image measurement for feedback.</p>
+    </article>
+    <ul>
+      <li><strong>Closed-loop heater:</strong> Built an Arduino temperature-control rig and compared P and PI control.</li>
+      <li><strong>EMG control:</strong> Team experiments using physiological signals to drive motors.</li>
+    </ul>
+  </section>
+
+  <section id="computing">
+    <h2>Computing</h2>
+    <article aria-labelledby="case-peekabot">
+      <h3 id="case-peekabot">Peekabot: visual target tracking</h3>
+      <p class="meta">Computer vision · Team project · <code>Python</code>, <code>YOLO</code>, <code>tracking</code></p>
+      <p>I set up trials for occlusion, re-entry, and distractors to distinguish getting a detection back from getting the right person back. I also prepared a doorway point cloud and checked that the adjacent wall showed up as an obstacle. The scene scale is approximate; the check did not validate route clearance.</p>
+    </article>
+    <article>
+      <h3>DIAlogue: diabetes education after discharge</h3>
+      <p>Our team prototyped a chat interface and bench-tested common questions and rules for flagging urgent or uncertain cases. It has not been clinically validated.</p>
+    </article>
+    <ul>
+      <li><strong>Hand pose estimation:</strong> Trained a U-Net-style model for 2D hand keypoints and inspected its errors against labeled images.</li>
+      <li><a href="https://github.com/Chall523/optilift">OptiLift:</a> Python desktop app for logging workouts and analyzing performance trends.</li>
+    </ul>
+  </section>
+
+  <section id="research">
+    <h2>Bioengineering research and lab work</h2>
+    <article>
+      <h3>Musculoskeletal imaging</h3>
+      <p>At Penn Medicine’s Rajapakse Lab, I segment hip MRI scans to measure cartilage volume and prepare geometry for finite-element models. No patient data or images are posted here.</p>
+    </article>
+    <ul id="more-work">
+      <li><strong>Paper microfluidics:</strong> Fabricated channels and compared measured flow across channel widths with transport models.</li>
+      <li><strong>Electrical stimulation:</strong> Measured how stimulus amplitude and frequency affected motion in a neuroengineering lab.</li>
+      <li><strong>Gene-circuit modeling:</strong> Compared measured gene-expression trends with kinetic models.</li>
+      <li><strong>Other coursework:</strong> Built and calibrated an optical spectrophotometer, estimated dialysis membrane transport, and modeled neural-signal behavior.</li>
+      <li><strong>Earlier robotics:</strong> Swerve-drive programming and student-team mentoring.</li>
+    </ul>
+  </section>
+  </div>
+  <section id="method">
+    <h2>Tools</h2>
+    <p>Python, MATLAB, PyTorch, C++, Arduino, ESP32, SolidWorks, Onshape, and Fiji/ImageJ.</p>
+  </section>
 </main>
-<footer><div class="container"><span>© 2026 Colin Hall · Engineering portfolio</span><span>Project stages and team contributions are noted where applicable.</span></div></footer>
-<script>
-const filters=document.querySelectorAll('.filter'); const cards=document.querySelectorAll('.project');
-filters.forEach(button=>button.addEventListener('click',()=>{const active=button.dataset.filter; filters.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));cards.forEach(card=>{card.hidden=active!=='all'&&card.dataset.category!==active;});}));
-</script>
-</body></html>
+<footer id="contact">
+  <p><a href="mailto:hallco@engineering.upenn.edu">Email</a> / <a href="https://github.com/Chall523">GitHub</a></p>
+</footer>
+</body>
+</html>
