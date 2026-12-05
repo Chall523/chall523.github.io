@@ -19,6 +19,9 @@
   li { margin: .35rem 0; }
   ul { padding-left: 1.35rem; }
   a { color: var(--link); text-underline-offset: .12em; }
+  figure { margin: .9rem 0 1.2rem; }
+  figure img { display: block; width: auto; max-width: 100%; height: auto; max-height: 27rem; border: 1px solid var(--rule); }
+  figcaption { margin-top: .4rem; max-width: 65ch; color: var(--muted); font-size: .9rem; }
   .meta { color: var(--muted); font-size: .9rem; }
   .meta code { font-family: ui-monospace, monospace; font-size: .9em; }
   footer { margin-top: 2.5rem; padding-top: .7rem; border-top: 1px solid var(--rule); }
@@ -29,7 +32,7 @@
 <header id="about">
   <h1>Colin Hall</h1>
   <p>Bioengineering BSE/MSE, University of Pennsylvania</p>
-  <p>I work on medical devices, sensor systems, and computational tools for biomechanics and healthcare.</p>
+  <p>I build and test medical-device prototypes and write software for imaging, sensing, and biomechanics.</p>
   <p><a href="https://github.com/Chall523">GitHub</a> / <a href="mailto:hallco@engineering.upenn.edu">Email</a></p>
 </header>
 <main id="projects">
@@ -41,11 +44,19 @@
       <p class="meta">Penn senior design · Team prototype · <code>Arduino</code>, <code>IMU</code>, <code>EMG</code></p>
       <p>Our team built a brace prototype that records motion, muscle activity, and temperature. I designed press-fit, laser-cut enclosures for the sender and receiver and bench-tested the thermistor.</p>
       <p>Moving the sensor or changing its contact changed the reading. I documented that in our design history file so we could check repeatability before interpreting the signal as a change in skin temperature. The brace has not been clinically validated.</p>
+      <figure>
+        <img src="images/smart-cuff-bench.webp" width="637" height="850" alt="SMART-Cuff breadboard with an Arduino, piezo buzzer, and red LED" decoding="async">
+        <figcaption>SMART-Cuff team prototype: bench setup for the LED and buzzer feedback circuit.</figcaption>
+      </figure>
     </article>
     <article aria-labelledby="case-gripper">
       <h3 id="case-gripper">Robotic gripper for soft objects</h3>
       <p class="meta">Biomechatronics · Team prototype · <code>CAD</code>, <code>servo control</code>, <code>computer vision</code></p>
       <p>I iterated the jaw mechanism and worked on camera-based tracking of a water bead during grasping. The camera could pick out the bead, but its apparent width sometimes changed before the jaws touched it. Next test: compare free motion with a known squeeze before using the image measurement for feedback.</p>
+      <figure>
+        <img src="images/gripper-bead-tracking.webp" width="1040" height="608" alt="Close-range camera view of a green bead between the gripper jaws, with an outline and measurement overlay" loading="lazy" decoding="async">
+        <figcaption>Camera test with a water bead between the jaws. The compression readout is an image-based estimate, not a verified physical measurement.</figcaption>
+      </figure>
     </article>
     <ul>
       <li><strong>Closed-loop heater:</strong> Built an Arduino temperature-control rig and compared P and PI control.</li>
@@ -54,7 +65,7 @@
   </section>
 
   <section id="computing">
-    <h2>Computing</h2>
+    <h2>Vision and health software</h2>
     <article aria-labelledby="case-peekabot">
       <h3 id="case-peekabot">Peekabot: visual target tracking</h3>
       <p class="meta">Computer vision · Team project · <code>Python</code>, <code>YOLO</code>, <code>tracking</code></p>
@@ -66,7 +77,6 @@
     </article>
     <ul>
       <li><strong>Hand pose estimation:</strong> Trained a U-Net-style model for 2D hand keypoints and inspected its errors against labeled images.</li>
-      <li><a href="https://github.com/Chall523/optilift">OptiLift:</a> Python desktop app for logging workouts and analyzing performance trends.</li>
     </ul>
   </section>
 
@@ -80,8 +90,7 @@
       <li><strong>Paper microfluidics:</strong> Fabricated channels and compared measured flow across channel widths with transport models.</li>
       <li><strong>Electrical stimulation:</strong> Measured how stimulus amplitude and frequency affected motion in a neuroengineering lab.</li>
       <li><strong>Gene-circuit modeling:</strong> Compared measured gene-expression trends with kinetic models.</li>
-      <li><strong>Other coursework:</strong> Built and calibrated an optical spectrophotometer, estimated dialysis membrane transport, and modeled neural-signal behavior.</li>
-      <li><strong>Earlier robotics:</strong> Swerve-drive programming and student-team mentoring.</li>
+      <li><strong>Bioinstrumentation:</strong> Built and calibrated an optical spectrophotometer and estimated dialysis membrane transport from bench data.</li>
     </ul>
   </section>
   </div>
@@ -91,7 +100,7 @@
   </section>
 </main>
 <footer id="contact">
-  <p><a href="mailto:hallco@engineering.upenn.edu">Email</a> / <a href="https://github.com/Chall523">GitHub</a></p>
+  <p>Other code: <a href="https://github.com/Chall523/optilift">OptiLift</a>.</p>
 </footer>
 </body>
 </html>
