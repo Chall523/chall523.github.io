@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 124" role="img" aria-label="Dialysis lab measurement workflow">
+<rect width="660" height="124" fill="#f6f8fa"/>
+<g font-family="system-ui, sans-serif">
+<rect x="12" y="15" width="194" height="64" rx="3" fill="#fff" stroke="#9da8b5"/><text x="24" y="40" font-weight="650" font-size="17" fill="#17232d">Calibrate</text><text x="24" y="61" font-size="15" fill="#465768">Conductivity vs. salt</text>
+<rect x="233" y="15" width="194" height="64" rx="3" fill="#fff" stroke="#9da8b5"/><text x="245" y="40" font-weight="650" font-size="17" fill="#17232d">Measure</text><text x="245" y="61" font-size="15" fill="#465768">Sample across time</text>
+<rect x="454" y="15" width="194" height="64" rx="3" fill="#fff" stroke="#9da8b5"/><text x="466" y="40" font-weight="650" font-size="17" fill="#17232d">Fit a model</text><text x="466" y="61" font-size="15" fill="#465768">Estimate mass transfer</text>
+<path d="M208 47h21m-6-5 6 5-6 5M429 47h21m-6-5 6 5-6 5" stroke="#486989" stroke-width="1.7" fill="none"/>
+<text x="12" y="108" font-size="15" fill="#465768">Bench model using salt solution. Not a model of patient outcomes.</text></g></svg>

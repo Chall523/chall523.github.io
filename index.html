@@ -20,6 +20,7 @@
   ul { padding-left: 1.35rem; }
   a { color: var(--link); text-underline-offset: .12em; }
   figure { margin: .9rem 0 1.2rem; }
+  figure a { display: inline-block; max-width: 100%; }
   figure img { display: block; width: auto; max-width: 100%; height: auto; max-height: 27rem; border: 1px solid var(--rule); }
   figcaption { margin-top: .4rem; max-width: 65ch; color: var(--muted); font-size: .9rem; }
   .meta { color: var(--muted); font-size: .9rem; }
@@ -34,6 +35,7 @@
   <p>Bioengineering BSE/MSE, University of Pennsylvania</p>
   <p>I build and test medical-device prototypes and write software for imaging, sensing, and biomechanics.</p>
   <p><a href="https://github.com/Chall523">GitHub</a> / <a href="mailto:hallco@engineering.upenn.edu">Email</a></p>
+  <p class="meta"><a href="#case-studies">Devices</a> / <a href="#computing">Computing</a> / <a href="#research">Research</a> / <a href="#be3090">BE 3090</a> / <a href="#be3100">BE 3100</a> / <a href="#other-work">Other work</a></p>
 </header>
 <main id="projects">
   <div id="project-grid">
@@ -45,6 +47,10 @@
       <p>Our team built a brace prototype that records motion, muscle activity, and temperature. I designed press-fit, laser-cut enclosures for the sender and receiver and bench-tested the thermistor.</p>
       <p>Moving the sensor or changing its contact changed the reading. I documented that in our design history file so we could check repeatability before interpreting the signal as a change in skin temperature. The brace has not been clinically validated.</p>
       <figure>
+        <a href="images/smart-cuff-system.svg"><img src="images/smart-cuff-system.svg" width="660" height="124" alt="Wearable motion, EMG, and temperature sensors feed an Arduino sender and receiver with readouts and feedback" loading="lazy" decoding="async"></a>
+        <figcaption>System diagram redrawn from our senior design notes.</figcaption>
+      </figure>
+      <figure>
         <img src="images/smart-cuff-bench.webp" width="637" height="850" alt="SMART-Cuff breadboard with an Arduino, piezo buzzer, and red LED" decoding="async">
         <figcaption>SMART-Cuff team prototype: bench setup for the LED and buzzer feedback circuit.</figcaption>
       </figure>
@@ -52,7 +58,7 @@
     <article aria-labelledby="case-gripper">
       <h3 id="case-gripper">Robotic gripper for soft objects</h3>
       <p class="meta">Biomechatronics · Team prototype · <code>CAD</code>, <code>servo control</code>, <code>computer vision</code></p>
-      <p>I iterated the jaw mechanism and worked on camera-based tracking of a water bead during grasping. The camera could pick out the bead, but its apparent width sometimes changed before the jaws touched it. Next test: compare free motion with a known squeeze before using the image measurement for feedback.</p>
+      <p>I iterated the jaw mechanism and worked on camera-based tracking of a water bead during grasping. The camera could pick out the bead, but its apparent width sometimes changed before the jaws touched it. Next test: compare free motion with a known squeeze before using the image measurement for feedback. <a href="https://github.com/Chall523/BE5700_Gripper">View gripper source</a>.</p>
       <figure>
         <img src="images/gripper-bead-tracking.webp" width="1040" height="608" alt="Close-range camera view of a green bead between the gripper jaws, with an outline and measurement overlay" loading="lazy" decoding="async">
         <figcaption>Camera test with a water bead between the jaws. The compression readout is an image-based estimate, not a verified physical measurement.</figcaption>
@@ -60,7 +66,6 @@
     </article>
     <ul>
       <li><strong>Closed-loop heater:</strong> Built an Arduino temperature-control rig and compared P and PI control.</li>
-      <li><strong>EMG control:</strong> Team experiments using physiological signals to drive motors.</li>
     </ul>
   </section>
 
@@ -70,37 +75,114 @@
       <h3 id="case-peekabot">Peekabot: visual target tracking</h3>
       <p class="meta">Computer vision · Team project · <code>Python</code>, <code>YOLO</code>, <code>tracking</code></p>
       <p>I set up trials for occlusion, re-entry, and distractors to distinguish getting a detection back from getting the right person back. I also prepared a doorway point cloud and checked that the adjacent wall showed up as an obstacle. The scene scale is approximate; the check did not validate route clearance.</p>
+      <figure>
+        <a href="images/peekabot-test-flow.svg"><img src="images/peekabot-test-flow.svg" width="660" height="124" alt="Enroll a target, interrupt the track, then check whether the original identity returns" loading="lazy" decoding="async"></a>
+        <figcaption>Test design: a recovered bounding box is not necessarily the original target.</figcaption>
+      </figure>
     </article>
     <article>
       <h3>DIAlogue: diabetes education after discharge</h3>
       <p>Our team prototyped a chat interface and bench-tested common questions and rules for flagging urgent or uncertain cases. It has not been clinically validated.</p>
     </article>
-    <ul>
-      <li><strong>Hand pose estimation:</strong> Trained a U-Net-style model for 2D hand keypoints and inspected its errors against labeled images.</li>
-    </ul>
+    <article id="hand-pose">
+      <h3>Hand pose estimation</h3>
+      <p>Trained a U-Net-style model for 21 hand keypoints and compared predicted joints with labeled test images.</p>
+      <figure>
+        <a href="images/hand-pose-loss.png"><img src="images/hand-pose-loss.png" width="689" height="390" alt="Training and validation heatmap loss over twenty epochs" loading="lazy" decoding="async"></a>
+        <figcaption>Actual training plot from my CIS 5810 hand-pose report. Validation loss leveled off while training loss continued to decline.</figcaption>
+      </figure>
+    </article>
+    <article id="optilift">
+      <h3>OptiLift</h3>
+      <p>Python desktop app for workout and nutrition logging, progress plots, and regression-based performance trends. <a href="https://github.com/Chall523/optilift">View source</a>.</p>
+    </article>
   </section>
 
   <section id="research">
-    <h2>Bioengineering research and lab work</h2>
+    <h2>Bioengineering research</h2>
     <article>
       <h3>Musculoskeletal imaging</h3>
       <p>At Penn Medicine’s Rajapakse Lab, I segment hip MRI scans to measure cartilage volume and prepare geometry for finite-element models. No patient data or images are posted here.</p>
     </article>
-    <ul id="more-work">
-      <li><strong>Paper microfluidics:</strong> Fabricated channels and compared measured flow across channel widths with transport models.</li>
-      <li><strong>Electrical stimulation:</strong> Measured how stimulus amplitude and frequency affected motion in a neuroengineering lab.</li>
-      <li><strong>Gene-circuit modeling:</strong> Compared measured gene-expression trends with kinetic models.</li>
-      <li><strong>Bioinstrumentation:</strong> Built and calibrated an optical spectrophotometer and estimated dialysis membrane transport from bench data.</li>
-    </ul>
+    <p class="meta">Ongoing research. Unpublished lab data and patient images are not posted here.</p>
   </section>
   </div>
+  <section id="be3090">
+    <h2>BE 3090: Bioengineering laboratory projects</h2>
+    <article id="dialysis">
+      <h3>Dialysis mass transfer</h3>
+      <p>Our team calibrated conductivity against NaCl standards, used it to estimate salt concentration over time, and fitted a mass-transfer model. We tested the model’s proposed conditions in two benchtop runs with saline surrogates, not patient samples.</p>
+      <figure>
+        <a href="images/dialysis-analysis.svg"><img src="images/dialysis-analysis.svg" width="660" height="124" alt="Calibrate conductivity against salt standards, measure across time, and estimate mass transfer" loading="lazy" decoding="async"></a>
+        <figcaption>Analysis workflow for the bench dialysis experiment.</figcaption>
+      </figure>
+      <figure>
+        <a href="images/dialysis-concentration.webp"><img src="images/dialysis-concentration.webp" width="1100" height="629" alt="Bench dialysis concentration over time, with uncertainty bounds and expected equilibrium" loading="lazy" decoding="async"></a>
+        <figcaption>Actual team lab figure. Conductivity-derived concentration approached the expected equilibrium in the final saline experiment.</figcaption>
+      </figure>
+    </article>
+    <article id="engrams">
+      <h3>Neural engrams and character recognition</h3>
+      <p>Modeled character recall in MATLAB using simulated neural activity. Compared how random and targeted loss of simulated neurons affected decoding. No clinical data were used.</p>
+    </article>
+    <article id="fes">
+      <h3>Functional electrical stimulation</h3>
+      <p>Measured joint movement from video while varying stimulation amplitude and frequency in a neuroengineering lab. We compared the response across conditions and documented variability rather than assuming a fixed movement for each input.</p>
+    </article>
+    <article id="whack-a-roach">
+      <h3>Whack-a-Roach biohybrid interface</h3>
+      <p>Team project combining a surface EMG input, servo-driven aiming, and force-sensitive scoring in a game prototype. This was a separate build from the open-loop stimulation experiment.</p>
+    </article>
+  </section>
+
+  <section id="be3100">
+    <h2>BE 3100: Bioengineering laboratory projects</h2>
+    <article id="paper-microfluidics">
+      <h3>Paper microfluidic device</h3>
+      <p>Our team fabricated paper channels, imaged them under a microscope, and measured wetting and liquid travel. We compared channel widths to inform a branched design with different delivery times.</p>
+      <figure>
+        <a href="images/paper-microscopy.webp"><img src="images/paper-microscopy.webp" width="1080" height="810" alt="Microscopy grid comparing four fabricated paper-channel widths at three magnifications" loading="lazy" decoding="async"></a>
+        <figcaption>Original team microscope images from the interim report, with channel widths and magnifications.</figcaption>
+      </figure>
+      <figure>
+        <a href="images/paper-chip-flow.svg"><img src="images/paper-chip-flow.svg" width="660" height="124" alt="Fabricate channels, inspect under a microscope, then compare fluid travel" loading="lazy" decoding="async"></a>
+        <figcaption>How fabrication and bench measurements informed the paper chip design.</figcaption>
+      </figure>
+    </article>
+    <article id="gene-circuit-modeling">
+      <h3>Gene-circuit and spatial modeling</h3>
+      <p>Compared measured fluorescence with steady-state model predictions and explored how spatial effects change the modeled response. The project focused on where the models matched the data and where they did not.</p>
+    </article>
+    <article id="ecg-respiration">
+      <h3>ECG and respiration signal conditioning</h3>
+      <p>Our team built an analog front end and split the acquired signal into separate filter paths for cardiac and breathing components. We checked the two channels before interpreting either as a physiological reading.</p>
+      <figure>
+        <a href="images/ecg-respiration.svg"><img src="images/ecg-respiration.svg" width="660" height="124" alt="A differential signal feeds separate cardiac and respiration signal paths" loading="lazy" decoding="async"></a>
+        <figcaption>Block diagram of the course prototype. It was not a diagnostic device.</figcaption>
+      </figure>
+    </article>
+    <article id="emg-claw">
+      <h3>EMG-controlled claw machine</h3>
+      <p>Our team prototyped a muscle-controlled claw using an Arduino, a Raspberry Pi, and a PyQt interface for the EMG trace and device status. I worked through signal calibration and motor-driver debugging. The GUI and hardware were tested during development; the build was not a clinical device.</p>
+    </article>
+  </section>
+
+  <section id="other-work">
+    <h2>Other engineering work</h2>
+    <ul id="more-work">
+      <li><strong>BE 2700 portable spectrophotometer:</strong> Built an Arduino-based absorbance reader with an LCD and laser-cut enclosure, then calibrated it against standards. This was a classroom prototype, not a diagnostic tool.</li>
+      <li><strong>BE 2700 skin biomechanics:</strong> Compared ex vivo tensile tests with optical strain tracking and stress–strain analysis.</li>
+      <li><strong>BE 2200 tendon repair scaffolds:</strong> Team literature review comparing scaffold materials and architectures; no device was fabricated.</li>
+      <li><strong>Earlier team robotics:</strong> Swerve-drive programming and mentoring student teams.</li>
+    </ul>
+  </section>
   <section id="method">
     <h2>Tools</h2>
     <p>Python, MATLAB, PyTorch, C++, Arduino, ESP32, SolidWorks, Onshape, and Fiji/ImageJ.</p>
   </section>
 </main>
 <footer id="contact">
-  <p>Other code: <a href="https://github.com/Chall523/optilift">OptiLift</a>.</p>
+  <p><a href="mailto:hallco@engineering.upenn.edu">Email</a> / <a href="https://github.com/Chall523">GitHub</a></p>
 </footer>
 </body>
 </html>
