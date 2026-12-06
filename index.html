@@ -12,7 +12,7 @@
   }
   body { max-width: 48rem; margin: 3rem auto; padding: 0 1.25rem; color: var(--ink); background: var(--paper); font: 1rem/1.6 system-ui, sans-serif; overflow-wrap: break-word; }
   h1, h2, h3 { line-height: 1.25; }
-  h1 { margin: 0 0 .35rem; font-size: 2rem; }
+  h1 { margin: 0 0 .3rem; font-size: clamp(2rem, 5vw, 2.65rem); letter-spacing: -.03em; }
   h2 { border-bottom: 1px solid var(--rule); padding-bottom: .35rem; margin-top: 2.15rem; font-size: 1.4rem; }
   h3 { margin: 1.45rem 0 .25rem; font-size: 1.05rem; }
   p { margin: .5rem 0 .85rem; }
@@ -33,7 +33,21 @@
   .lead { max-width: 60ch; }
   .feature { padding: .5rem 0 .8rem; }
   .feature + .feature { border-top: 1px solid var(--rule); }
-  .feature figure img { max-height: 19rem; width: auto; object-fit: contain; }
+  .feature h3 { font-size: 1.18rem; }
+  .feature .meta { margin: .3rem 0 .7rem; }
+  .project-jumps { font-size: .93rem; }
+  .project-jumps a { display: inline-block; padding: .25rem 0; }
+  .bench-photo { margin: .85rem 0 .55rem; }
+  .bench-photo img { box-sizing: border-box; max-width: 100%; width: auto; height: auto; }
+  .bench-photo--cuff img { max-height: 14rem; }
+  .bench-photo--gripper img { max-height: 13rem; }
+  .lab-index { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem 1.5rem; padding: 0; list-style: none; }
+  .lab-index li { margin: 0; }
+  .lab-index small { display: block; color: var(--muted); }
+  @media (min-width: 42rem) {
+    .project-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 15rem); align-items: start; gap: 1.75rem; }
+    .bench-photo { margin-top: .6rem; }
+  }
   details { margin: .7rem 0 .35rem; }
   summary { cursor: pointer; color: var(--link); width: fit-content; padding: .25rem 0; }
   article + article { margin-top: 1.5rem; }
@@ -42,7 +56,7 @@
   @media (max-width: 40rem) {
     body { margin: 1.35rem auto; padding: 0 1rem; }
     h2 { margin-top: 1.7rem; }
-    .feature figure img { max-height: 16rem; }
+    .project-jumps { line-height: 1.4; }
   }
 </style>
 </head>
@@ -50,12 +64,12 @@
 <header id="about">
   <h1>Colin Hall</h1>
   <p class="meta tagline">Bioengineering BSE/MSE · University of Pennsylvania</p>
-  <p class="lead">I work on rehab devices, biosignals, and computer vision. At Penn, that's meant testing a shoulder brace on the bench and checking whether a robot can find the same person again after losing sight of them.</p>
+  <p class="lead">At Penn I build rehab devices and work on orthopedic imaging and computer vision. I’m most interested in the bench work: what a sensor or camera actually measures, and where it gets it wrong.</p>
   <nav class="nav" aria-label="Portfolio sections">
     <ul>
       <li><a href="#case-studies">Projects</a></li>
-      <li><a href="#computing">Software</a></li>
       <li><a href="#research">Research</a></li>
+      <li><a href="#computing">Software</a></li>
       <li><a href="#lab-work">Course lab work</a></li>
       <li><a href="https://github.com/Chall523">GitHub</a></li>
       <li><a href="mailto:hallco@engineering.upenn.edu">Email</a></li>
@@ -66,14 +80,20 @@
   <div id="project-grid">
   <section id="case-studies" aria-labelledby="devices">
     <h2 id="devices">Selected projects</h2>
+    <p class="project-jumps"><a href="#case-smartcuff">SMART-Cuff</a> / <a href="#case-gripper">Soft-object gripper</a> / <a href="#case-peekabot">Peekabot</a></p>
     <article class="feature" aria-labelledby="case-smartcuff">
       <h3 id="case-smartcuff">SMART-Cuff: rotator cuff rehab brace</h3>
       <p class="meta">Penn senior design · Wearable sensing</p>
-      <p>I designed the press-fit enclosures and bench-tested the thermistor for our team’s brace prototype, which measures motion, muscle activity, and temperature. Moving the sensor or changing its contact changed the reading, so I documented the placement issue before we interpreted temperature changes. The prototype has not been clinically validated.</p>
-      <figure>
-        <img src="images/smart-cuff-bench.webp" width="637" height="850" alt="SMART-Cuff breadboard with an Arduino, piezo buzzer, and red LED" decoding="async">
+      <div class="project-body">
+        <div>
+          <p>Our team built a shoulder brace prototype that records motion, muscle activity (EMG), and temperature. I designed the press-fit, laser-cut enclosures and bench-tested the thermistor.</p>
+          <p><strong>What I found:</strong> Moving the thermistor or changing its contact shifted the reading. I documented the placement issue in our design history file so the team could check repeatability before interpreting temperature changes. The brace has not been clinically validated.</p>
+        </div>
+      <figure class="bench-photo bench-photo--cuff">
+        <a href="images/smart-cuff-bench.webp" aria-label="Open full-size SMART-Cuff bench photo"><img src="images/smart-cuff-bench.webp" width="637" height="850" alt="SMART-Cuff breadboard with an Arduino, piezo buzzer, and red LED" decoding="async"></a>
         <figcaption>Bench test of the brace’s LED and buzzer feedback circuit.</figcaption>
       </figure>
+      </div>
       <details><summary>See the brace system diagram</summary>
       <figure>
         <a href="images/smart-cuff-system.svg"><img src="images/smart-cuff-system.svg" width="660" height="124" alt="Wearable motion, EMG, and temperature sensors feed an Arduino sender and receiver with readouts and feedback" loading="lazy" decoding="async"></a>
@@ -84,16 +104,23 @@
     <article class="feature" aria-labelledby="case-gripper">
       <h3 id="case-gripper">Robotic gripper for soft objects</h3>
       <p class="meta">Biomechatronics · CAD and camera tracking</p>
-      <p>I iterated the jaw mechanism and used a camera to track a water bead during grasping. The bead sometimes looked narrower before the jaws touched it. Before using that signal for feedback, I’d compare free motion with a known squeeze. <a href="https://github.com/Chall523/BE5700_Gripper">View gripper source</a>.</p>
-      <figure>
-        <img src="images/gripper-bead-tracking.webp" width="1040" height="608" alt="Close-range camera view of a green bead between the gripper jaws, with an outline and measurement overlay" loading="lazy" decoding="async">
-        <figcaption>Camera test with a water bead between the jaws. The compression readout is an image-based estimate, not a verified physical measurement.</figcaption>
+      <div class="project-body">
+        <div>
+          <p>I iterated the jaw mechanism and used a camera to track a water bead as it was grasped.</p>
+          <p><strong>What I found:</strong> The bead sometimes appeared narrower before the jaws touched it. Before using the image measurement as feedback, I’d compare free motion with a known squeeze.</p>
+          <p><a href="https://github.com/Chall523/BE5700_Gripper">View gripper source</a></p>
+        </div>
+      <figure class="bench-photo bench-photo--gripper">
+        <a href="images/gripper-bead-tracking.webp" aria-label="Open full-size gripper camera frame"><img src="images/gripper-bead-tracking.webp" width="1040" height="608" alt="Close-range camera view of a green bead between the gripper jaws, with an outline and measurement overlay" loading="lazy" decoding="async"></a>
+        <figcaption>Camera frame from a bead-tracking test. The overlay is an estimate, not a verified measurement.</figcaption>
       </figure>
+      </div>
     </article>
     <article class="feature" aria-labelledby="case-peekabot">
       <h3 id="case-peekabot">Peekabot: visual target tracking</h3>
       <p class="meta">Computer vision · Python and YOLO</p>
-      <p>I tested what happened when a person left the frame, passed behind an obstacle, or crossed paths with someone else. The key check was whether the tracker recovered the same person, not just another bounding box.</p>
+      <p>I set up tests for occlusion, re-entry, and distractors to see whether the tracker could recover the original person, not just detect another person.</p>
+      <p><strong>What I found:</strong> The tracker could hold an ID when part of the person was still visible, but sometimes assigned a new ID after a quick exit and return.</p>
       <details><summary>See the tracking test and mapping notes</summary>
       <figure>
         <a href="images/peekabot-test-flow.svg"><img src="images/peekabot-test-flow.svg" width="660" height="124" alt="Enroll a target, interrupt the track, then check whether the original identity returns" loading="lazy" decoding="async"></a>
@@ -101,6 +128,14 @@
       </figure>
       <p>I also prepared a doorway point cloud and checked that the adjacent wall showed up as an obstacle. The scale was approximate, so this did not validate route clearance.</p>
       </details>
+    </article>
+  </section>
+
+  <section id="research">
+    <h2>Bioengineering research</h2>
+    <article>
+      <h3>Musculoskeletal imaging</h3>
+      <p>At Penn Medicine’s Rajapakse Lab, I segment hip MRI scans to measure cartilage volume and prepare geometry for finite-element models. No patient data or images are posted here.</p>
     </article>
   </section>
 
@@ -123,18 +158,15 @@
       <p>Python desktop app for workout and nutrition logging, progress plots, and regression-based performance trends. <a href="https://github.com/Chall523/optilift">View source</a>.</p>
     </article>
   </section>
-
-  <section id="research">
-    <h2>Bioengineering research</h2>
-    <article>
-      <h3>Musculoskeletal imaging</h3>
-      <p>At Penn Medicine’s Rajapakse Lab, I segment hip MRI scans to measure cartilage volume and prepare geometry for finite-element models. No patient data or images are posted here.</p>
-    </article>
-  </section>
   </div>
   <section id="lab-work" aria-labelledby="lab-heading">
     <h2 id="lab-heading">Course lab work</h2>
-    <p><a href="#dialysis">Dialysis</a> · <a href="#paper-microfluidics">Paper microfluidics</a> · <a href="#ecg-respiration">ECG and respiration</a> · <a href="#be5700">Embedded systems</a></p>
+    <ul class="lab-index">
+      <li><a href="#be3090">BE 3090</a><small><a href="#dialysis">Dialysis</a> and neuroengineering</small></li>
+      <li><a href="#be3100">BE 3100</a><small><a href="#paper-microfluidics">Microfluidics</a>, modeling, and <a href="#ecg-respiration">biosignals</a></small></li>
+      <li><a href="#be5700">BE 5700</a><small>Embedded systems and signal processing</small></li>
+      <li><a href="#other-work">Earlier engineering work</a><small>Spectrophotometry, biomechanics, and robotics</small></li>
+    </ul>
   </section>
   <section id="be3090">
     <h2>BE 3090: Transport and neuroengineering</h2>
