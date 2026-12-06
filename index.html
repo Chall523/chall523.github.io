@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Colin Hall's projects in bioengineering, medical devices, and computing.">
-<title>Colin Hall | Engineering Projects</title>
+<title>Colin Hall | Bioengineering</title>
 <style>
   :root { color-scheme: light dark; --ink: #1f2328; --paper: #fff; --muted: #59636e; --rule: #d1d9e0; --link: #0969da; }
   @media (prefers-color-scheme: dark) {
@@ -35,8 +35,7 @@
   .feature + .feature { border-top: 1px solid var(--rule); }
   .feature h3 { font-size: 1.18rem; }
   .feature .meta { margin: .3rem 0 .7rem; }
-  .project-jumps { font-size: .93rem; }
-  .project-jumps a { display: inline-block; padding: .25rem 0; }
+  .manuscripts { max-width: 64ch; }
   .bench-photo { margin: .85rem 0 .55rem; }
   .bench-photo img { box-sizing: border-box; max-width: 100%; width: auto; height: auto; }
   .bench-photo--cuff img { max-height: 14rem; }
@@ -56,7 +55,6 @@
   @media (max-width: 40rem) {
     body { margin: 1.35rem auto; padding: 0 1rem; }
     h2 { margin-top: 1.7rem; }
-    .project-jumps { line-height: 1.4; }
   }
 </style>
 </head>
@@ -64,13 +62,13 @@
 <header id="about">
   <h1>Colin Hall</h1>
   <p class="meta tagline">Bioengineering BSE/MSE · University of Pennsylvania</p>
-  <p class="lead">At Penn I build rehab devices and work on orthopedic imaging and computer vision. I’m most interested in the bench work: what a sensor or camera actually measures, and where it gets it wrong.</p>
+  <p class="lead">I’m a bioengineering student at Penn working on medical devices, orthopedic imaging, and computer vision. I also study potential treatments for a rare vascular disease in the Miner Lab.</p>
   <nav class="nav" aria-label="Portfolio sections">
     <ul>
       <li><a href="#case-studies">Projects</a></li>
       <li><a href="#research">Research</a></li>
       <li><a href="#computing">Software</a></li>
-      <li><a href="#lab-work">Course lab work</a></li>
+      <li><a href="#lab-work">Lab projects</a></li>
       <li><a href="https://github.com/Chall523">GitHub</a></li>
       <li><a href="mailto:hallco@engineering.upenn.edu">Email</a></li>
     </ul>
@@ -80,14 +78,13 @@
   <div id="project-grid">
   <section id="case-studies" aria-labelledby="devices">
     <h2 id="devices">Selected projects</h2>
-    <p class="project-jumps"><a href="#case-smartcuff">SMART-Cuff</a> / <a href="#case-gripper">Soft-object gripper</a> / <a href="#case-peekabot">Peekabot</a></p>
     <article class="feature" aria-labelledby="case-smartcuff">
       <h3 id="case-smartcuff">SMART-Cuff: rotator cuff rehab brace</h3>
-      <p class="meta">Penn senior design · Wearable sensing</p>
+      <p class="meta">Wearable medical device</p>
       <div class="project-body">
         <div>
-          <p>Our team built a shoulder brace prototype that records motion, muscle activity (EMG), and temperature. I designed the press-fit, laser-cut enclosures and bench-tested the thermistor.</p>
-          <p><strong>What I found:</strong> Moving the thermistor or changing its contact shifted the reading. I documented the placement issue in our design history file so the team could check repeatability before interpreting temperature changes. The brace has not been clinically validated.</p>
+          <p>A sensor-equipped shoulder brace for recovery after rotator cuff repair. The prototype measures upper-arm motion relative to the torso, records muscle activity and temperature at the shoulder, and can give feedback through a light and buzzer.</p>
+          <p>The goal is to flag shoulder movements or compensations that are hard to spot between physical therapy visits. This is a bench-tested prototype, not a clinically validated device.</p>
         </div>
       <figure class="bench-photo bench-photo--cuff">
         <a href="images/smart-cuff-bench.webp" aria-label="Open full-size SMART-Cuff bench photo"><img src="images/smart-cuff-bench.webp" width="637" height="850" alt="SMART-Cuff breadboard with an Arduino, piezo buzzer, and red LED" decoding="async"></a>
@@ -97,7 +94,7 @@
       <details><summary>See the brace system diagram</summary>
       <figure>
         <a href="images/smart-cuff-system.svg"><img src="images/smart-cuff-system.svg" width="660" height="124" alt="Wearable motion, EMG, and temperature sensors feed an Arduino sender and receiver with readouts and feedback" loading="lazy" decoding="async"></a>
-        <figcaption>System diagram redrawn from our senior design notes.</figcaption>
+        <figcaption>The sensors send their readings to a receiver that can trigger feedback.</figcaption>
       </figure>
       </details>
     </article>
@@ -106,8 +103,8 @@
       <p class="meta">Biomechatronics · CAD and camera tracking</p>
       <div class="project-body">
         <div>
-          <p>I iterated the jaw mechanism and used a camera to track a water bead as it was grasped.</p>
-          <p><strong>What I found:</strong> The bead sometimes appeared narrower before the jaws touched it. Before using the image measurement as feedback, I’d compare free motion with a known squeeze.</p>
+          <p>A motorized gripper that uses a camera to see how a soft object changes shape as its jaws close. Image processing outlines the object and estimates how much it compresses.</p>
+          <p>The goal is to help a robot handle fragile or soft items by watching the object itself, not just the position of its jaws. The water-bead demo estimates deformation; it does not measure grip force.</p>
           <p><a href="https://github.com/Chall523/BE5700_Gripper">View gripper source</a></p>
         </div>
       <figure class="bench-photo bench-photo--gripper">
@@ -119,63 +116,79 @@
     <article class="feature" aria-labelledby="case-peekabot">
       <h3 id="case-peekabot">Peekabot: visual target tracking</h3>
       <p class="meta">Computer vision · Python and YOLO</p>
-      <p>I set up tests for occlusion, re-entry, and distractors to see whether the tracker could recover the original person, not just detect another person.</p>
-      <p><strong>What I found:</strong> The tracker could hold an ID when part of the person was still visible, but sometimes assigned a new ID after a quick exit and return.</p>
-      <details><summary>See the tracking test and mapping notes</summary>
+      <p>A vision system for a mobile robot that follows one selected person. A camera detects people in each frame, and an appearance model helps match the selected person across frames, including after a brief obstruction or when another person enters view.</p>
+      <p>Following the same person matters in shared spaces: detecting someone nearby is not enough if the robot has lost its intended target.</p>
+      <details><summary>Tracking and mapping diagram</summary>
       <figure>
         <a href="images/peekabot-test-flow.svg"><img src="images/peekabot-test-flow.svg" width="660" height="124" alt="Enroll a target, interrupt the track, then check whether the original identity returns" loading="lazy" decoding="async"></a>
         <figcaption>Test design: a recovered bounding box is not necessarily the original target.</figcaption>
       </figure>
-      <p>I also prepared a doorway point cloud and checked that the adjacent wall showed up as an obstacle. The scale was approximate, so this did not validate route clearance.</p>
+      <p>A mapping prototype also uses a 3D point cloud to represent walls and openings around the robot. This is separate from verifying that a route is safe to drive.</p>
       </details>
+    </article>
+    <article class="feature" id="airalux">
+      <h3>Digital incentive spirometer</h3>
+      <p class="meta">Airalux Medical · Respiratory device R&amp;D</p>
+      <p>A breathing exerciser designed for patients recovering from surgery. It measures breathing exercises and is designed to send session data to a dashboard, so clinicians can see when patients use the device and review their progress between checks. <a href="https://www.sbir.gov/awards/219800">NIH project summary</a>.</p>
     </article>
   </section>
 
   <section id="research">
-    <h2>Bioengineering research</h2>
-    <article>
-      <h3>Musculoskeletal imaging</h3>
-      <p>At Penn Medicine’s Rajapakse Lab, I segment hip MRI scans to measure cartilage volume and prepare geometry for finite-element models. No patient data or images are posted here.</p>
+    <h2>Research and manuscripts</h2>
+    <article id="miner-lab">
+      <h3><a href="https://www.med.upenn.edu/minerlab/">Miner Lab</a> · Penn Medicine</h3>
+      <p>Research on retinal vasculopathy with cerebral leukoencephalopathy (RVCL), a rare inherited disease of small blood vessels. The lab studies TREX1, the protein implicated in RVCL, and evaluates whether targeted protein degradation could be a treatment strategy.</p>
     </article>
+    <article id="rajapakse-lab">
+      <h3><a href="https://www.med.upenn.edu/apps/faculty/index.php/g20002880/p8109239">Rajapakse Lab</a> · Penn Medicine</h3>
+      <p>Hip MRI segmentation measures cartilage volume and turns scans into 3D models for studying how the joint carries load. A separate feasibility study uses language models to compare whether incidental vertebral fractures noted in radiology reports also appear in hospital discharge summaries.</p>
+    </article>
+    <div id="manuscripts">
+      <h3>Manuscripts</h3>
+      <ul class="manuscripts">
+        <li><strong>TREX1-targeted protein degradation for RVCL.</strong> Co-author; manuscript submitted to <em>Nature</em>. Not published.</li>
+        <li><strong>Companion study on TREX1-targeted degraders.</strong> Planned co-author; in preparation for the <em>Journal of Medicinal Chemistry</em>.</li>
+      </ul>
+    </div>
   </section>
 
   <section id="computing">
-    <h2>More software projects</h2>
+    <h2>Software</h2>
     <article>
       <h3>DIAlogue: diabetes education after discharge</h3>
-      <p>Our team prototyped a chat interface and bench-tested common questions and rules for flagging urgent or uncertain cases. It has not been clinically validated.</p>
+      <p>A chat prototype for people newly diagnosed with diabetes and discharged from the hospital. It answers common questions about day-to-day care and flags urgent or uncertain situations for follow-up instead of guessing. It is an education prototype, not a substitute for clinical advice.</p>
     </article>
     <article id="hand-pose">
       <h3>Hand pose estimation</h3>
-      <p>Trained a U-Net-style model for 21 hand keypoints and compared predicted joints with labeled test images.</p>
+      <p>A computer-vision model that locates 21 points on a hand from a single image. It converts a photo into joint coordinates for applications such as gesture recognition or motion analysis.</p>
       <figure>
         <a href="images/hand-pose-loss.png"><img src="images/hand-pose-loss.png" width="689" height="390" alt="Training and validation heatmap loss over twenty epochs" loading="lazy" decoding="async"></a>
-        <figcaption>Actual training plot from my CIS 5810 hand-pose report. Validation loss leveled off while training loss continued to decline.</figcaption>
+        <figcaption>Training and validation loss for the hand-keypoint model.</figcaption>
       </figure>
     </article>
     <article id="optilift">
       <h3>OptiLift</h3>
-      <p>Python desktop app for workout and nutrition logging, progress plots, and regression-based performance trends. <a href="https://github.com/Chall523/optilift">View source</a>.</p>
+      <p>A desktop app that logs workouts and nutrition, charts progress, and estimates performance trends from past sessions. <a href="https://github.com/Chall523/optilift">View source</a>.</p>
     </article>
   </section>
   </div>
   <section id="lab-work" aria-labelledby="lab-heading">
-    <h2 id="lab-heading">Course lab work</h2>
+    <h2 id="lab-heading">Lab projects</h2>
     <ul class="lab-index">
-      <li><a href="#be3090">BE 3090</a><small><a href="#dialysis">Dialysis</a> and neuroengineering</small></li>
-      <li><a href="#be3100">BE 3100</a><small><a href="#paper-microfluidics">Microfluidics</a>, modeling, and <a href="#ecg-respiration">biosignals</a></small></li>
-      <li><a href="#be5700">BE 5700</a><small>Embedded systems and signal processing</small></li>
-      <li><a href="#other-work">Earlier engineering work</a><small>Spectrophotometry, biomechanics, and robotics</small></li>
+      <li><a href="#be3090">Transport and neuroengineering</a><small><a href="#dialysis">Dialysis</a>, stimulation, and muscle control</small></li>
+      <li><a href="#be3100">Microfluidics and biosignals</a><small><a href="#paper-microfluidics">Paper devices</a>, modeling, and <a href="#ecg-respiration">cardiorespiratory signals</a></small></li>
+      <li><a href="#be5700">Embedded systems</a><small>Temperature control and signal processing</small></li>
+      <li><a href="#other-work">Other devices and models</a><small>Spectrophotometry, biomechanics, and robotics</small></li>
     </ul>
   </section>
   <section id="be3090">
-    <h2>BE 3090: Transport and neuroengineering</h2>
+    <h2>Transport and neuroengineering</h2>
     <article id="dialysis">
       <h3>Dialysis mass transfer</h3>
-      <p>Our team calibrated conductivity against NaCl standards, used it to estimate salt concentration over time, and fitted a mass-transfer model. We tested the model’s proposed conditions in two benchtop runs with saline surrogates, not patient samples.</p>
+      <p>A benchtop dialysis setup that uses conductivity to track how quickly salt moves across a membrane. The concentration readings feed a model that predicts how the system approaches equilibrium. Saline stands in for patient samples, letting the experiment isolate the physics of solute removal.</p>
       <figure>
         <a href="images/dialysis-concentration.webp"><img src="images/dialysis-concentration.webp" width="1100" height="629" alt="Bench dialysis concentration over time, with uncertainty bounds and expected equilibrium" loading="lazy" decoding="async"></a>
-        <figcaption>Actual team lab figure. Conductivity-derived concentration approached the expected equilibrium in the final saline experiment.</figcaption>
+        <figcaption>Salt concentration over time in the benchtop dialysis system.</figcaption>
       </figure>
       <details><summary>See the dialysis analysis workflow</summary>
       <figure>
@@ -186,26 +199,26 @@
     </article>
     <article id="engrams">
       <h3>Neural engrams and character recognition</h3>
-      <p>Modeled character recall in MATLAB using simulated neural activity. Compared how random and targeted loss of simulated neurons affected decoding. No clinical data were used.</p>
+      <p>A simulation that stores letter patterns in a network and attempts to recover them from activity in the remaining nodes. Random and targeted node loss illustrate how different types of damage affect recall in a simplified model.</p>
     </article>
     <article id="fes">
       <h3>Functional electrical stimulation</h3>
-      <p>Measured joint movement from video while varying stimulation amplitude and frequency in a neuroengineering lab. We compared the response across conditions and documented variability rather than assuming a fixed movement for each input.</p>
+      <p>A lab study of how electrical stimulation produces joint movement. Video measurements relate the movement to changes in stimulation strength and frequency, a basic question in designing systems that assist movement.</p>
     </article>
     <article id="whack-a-roach">
       <h3>Whack-a-Roach biohybrid interface</h3>
-      <p>Team project combining a surface EMG input, servo-driven aiming, and force-sensitive scoring in a game prototype. This was a separate build from the open-loop stimulation experiment.</p>
+      <p>A game that uses electrical activity from a player’s muscles as an input. A servo aims the mechanism, and a force sensor registers hits. It demonstrates how a wearable signal can replace a conventional controller.</p>
     </article>
   </section>
 
   <section id="be3100">
-    <h2>BE 3100: Fabrication, modeling, and biosignals</h2>
+    <h2>Microfluidics and biosignals</h2>
     <article id="paper-microfluidics">
       <h3>Paper microfluidic device</h3>
-      <p>Our team fabricated paper channels, imaged them under a microscope, and measured wetting and liquid travel. We compared channel widths to inform a branched design with different delivery times.</p>
+      <p>A paper chip that moves liquid by capillary action, without a pump. Its branched channels use different widths to control when liquid arrives at each outlet, a useful principle for low-cost assays that need timed steps.</p>
       <figure>
         <a href="images/paper-microscopy.webp"><img src="images/paper-microscopy.webp" width="1080" height="810" alt="Microscopy grid comparing four fabricated paper-channel widths at three magnifications" loading="lazy" decoding="async"></a>
-        <figcaption>Original team microscope images from the interim report, with channel widths and magnifications.</figcaption>
+        <figcaption>Microscope images of the fabricated channels at several widths and magnifications.</figcaption>
       </figure>
       <details><summary>See the paper chip workflow</summary>
       <figure>
@@ -216,37 +229,37 @@
     </article>
     <article id="gene-circuit-modeling">
       <h3>Gene-circuit and spatial modeling</h3>
-      <p>Compared measured fluorescence with steady-state model predictions and explored how spatial effects change the modeled response. The project focused on where the models matched the data and where they did not.</p>
+      <p>A modeling study that compares measured fluorescence with predictions and asks how the spatial distribution of a signal changes the result.</p>
     </article>
     <article id="ecg-respiration">
       <h3>ECG and respiration signal conditioning</h3>
-      <p>Our team built an analog front end and split the acquired signal into separate filter paths for cardiac and breathing components. We checked the two channels before interpreting either as a physiological reading.</p>
+      <p>An analog circuit that separates electrical activity from the heart and slower changes associated with breathing into two readable signals. The distinction matters when more than one physiological process contributes to a recording.</p>
       <figure>
         <a href="images/ecg-respiration.svg"><img src="images/ecg-respiration.svg" width="660" height="124" alt="A differential signal feeds separate cardiac and respiration signal paths" loading="lazy" decoding="async"></a>
-        <figcaption>Block diagram of the course prototype. It was not a diagnostic device.</figcaption>
+        <figcaption>Separate filter paths for cardiac and breathing signals. Not a diagnostic device.</figcaption>
       </figure>
     </article>
     <article id="emg-claw">
       <h3>EMG-controlled claw machine</h3>
-      <p>Our team prototyped a muscle-controlled claw using an Arduino, a Raspberry Pi, and a PyQt interface for the EMG trace and device status. I worked through signal calibration and motor-driver debugging. The GUI and hardware were tested during development; the build was not a clinical device.</p>
+      <p>A claw machine that turns a muscle contraction into a control signal. The Arduino and Raspberry Pi connect the recorded signal to the claw mechanism, while a desktop interface shows muscle activity and machine state.</p>
     </article>
   </section>
 
   <section id="be5700">
-    <h2>BE 5700: Embedded systems and signal processing</h2>
+    <h2>Embedded systems and signal processing</h2>
     <ul>
-      <li><strong>Closed-loop heater:</strong> Built an Arduino temperature-control rig and compared P and PI control.</li>
-      <li><strong>Surface EMG filtering:</strong> Built a breadboard amplifier and filter circuit, then compared time-domain traces and spectra in MATLAB.</li>
-      <li><strong>Fetal-heart audio analysis:</strong> Compared raw and filtered classroom recordings and estimated heart rate from the audio. This was signal-processing coursework, not a fetal monitor.</li>
+      <li><strong>Closed-loop heater:</strong> Uses a temperature sensor to adjust heater power and hold a set point automatically. The rig compares two common feedback controllers.</li>
+      <li><strong>Surface EMG filtering:</strong> Amplifies weak electrical activity from muscle and filters other frequencies so the signal is easier to interpret or use as an input.</li>
+      <li><strong>Fetal-heart audio analysis:</strong> Filters classroom audio recordings and estimates beat rate from the sound. It illustrates audio-based signal processing, not clinical monitoring.</li>
     </ul>
   </section>
   <section id="other-work">
     <h2>Other engineering work</h2>
     <ul id="more-work">
-      <li><strong>BE 2700 portable spectrophotometer:</strong> Built an Arduino-based absorbance reader with an LCD and laser-cut enclosure, then calibrated it against standards. This was a classroom prototype, not a diagnostic tool.</li>
-      <li><strong>BE 2700 skin biomechanics:</strong> Compared ex vivo tensile tests with optical strain tracking and stress–strain analysis.</li>
-      <li><strong>BE 2200 tendon repair scaffolds:</strong> Team literature review comparing scaffold materials and architectures; no device was fabricated.</li>
-      <li><strong>Earlier team robotics:</strong> Swerve-drive programming and mentoring student teams.</li>
+      <li><strong>Portable spectrophotometer:</strong> Measures how much light a sample absorbs and displays the reading on a small screen. Calibration standards turn the optical reading into a quantitative bench measurement.</li>
+      <li><strong>Skin biomechanics:</strong> Tracks how a tissue sample stretches under load to relate local deformation to its measured mechanical response.</li>
+      <li><strong>Tendon repair scaffolds:</strong> A literature review of how scaffold materials and structure might support tendon repair. No device was fabricated.</li>
+      <li><strong>Swerve-drive robotics:</strong> Drive software lets a robot change its direction of travel independently of where it faces. This work also included mentoring student teams.</li>
     </ul>
   </section>
   <section id="method">
