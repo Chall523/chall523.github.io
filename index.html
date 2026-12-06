@@ -10,7 +10,7 @@
   @media (prefers-color-scheme: dark) {
     :root { --ink: #e6edf3; --paper: #0d1117; --muted: #a0abb8; --rule: #30363d; --link: #79b8ff; }
   }
-  body { max-width: 48rem; margin: 3rem auto; padding: 0 1.25rem; color: var(--ink); background: var(--paper); font: 1rem/1.6 system-ui, sans-serif; overflow-wrap: anywhere; }
+  body { max-width: 48rem; margin: 3rem auto; padding: 0 1.25rem; color: var(--ink); background: var(--paper); font: 1rem/1.6 system-ui, sans-serif; overflow-wrap: break-word; }
   h1, h2, h3 { line-height: 1.25; }
   h1 { margin: 0 0 .35rem; font-size: 2rem; }
   h2 { border-bottom: 1px solid var(--rule); padding-bottom: .35rem; margin-top: 2.15rem; font-size: 1.4rem; }
@@ -24,72 +24,88 @@
   figure img { display: block; width: auto; max-width: 100%; height: auto; max-height: 27rem; border: 1px solid var(--rule); }
   figcaption { margin-top: .4rem; max-width: 65ch; color: var(--muted); font-size: .9rem; }
   .meta { color: var(--muted); font-size: .9rem; }
-  .meta code { font-family: ui-monospace, monospace; font-size: .9em; }
-  .section-intro { max-width: 66ch; color: var(--muted); margin-bottom: 1.1rem; }
-  .start-here { max-width: 66ch; margin: 1rem 0 .7rem; }
-  .nav { margin-top: .7rem; }
+  .nav { margin: 1rem 0; font-size: .95rem; }
+  .nav ul { display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; list-style: none; padding: 0; }
+  .nav li { margin: 0; }
+  .nav a { display: inline-block; padding: .3rem 0; }
+  .nav a:focus-visible, summary:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+  .tagline { margin-top: 0; }
+  .lead { max-width: 60ch; }
+  .feature { padding: .5rem 0 .8rem; }
+  .feature + .feature { border-top: 1px solid var(--rule); }
+  .feature figure img { max-height: 19rem; width: auto; object-fit: contain; }
+  details { margin: .7rem 0 .35rem; }
+  summary { cursor: pointer; color: var(--link); width: fit-content; padding: .25rem 0; }
   article + article { margin-top: 1.5rem; }
+  :target { scroll-margin-top: 1rem; }
   footer { margin-top: 2.5rem; padding-top: .7rem; border-top: 1px solid var(--rule); }
-  @media (max-width: 40rem) { body { margin: 1.75rem auto; } }
+  @media (max-width: 40rem) {
+    body { margin: 1.35rem auto; padding: 0 1rem; }
+    h2 { margin-top: 1.7rem; }
+    .feature figure img { max-height: 16rem; }
+  }
 </style>
 </head>
 <body id="top">
 <header id="about">
   <h1>Colin Hall</h1>
-  <p>Bioengineering BSE/MSE, University of Pennsylvania</p>
-  <p>I build wearable devices and write software for imaging and motion tracking. My favorite part is figuring out whether the number on screen means what I think it does.</p>
-  <p><a href="https://github.com/Chall523">GitHub</a> / <a href="mailto:hallco@engineering.upenn.edu">Email</a></p>
-  <p class="start-here"><strong>Start here:</strong> <a href="#case-smartcuff">SMART-Cuff</a> for wearable sensing, <a href="#case-gripper">the gripper</a> for prototyping, or <a href="#case-peekabot">Peekabot</a> for computer vision.</p>
-  <nav class="meta nav" aria-label="Portfolio sections"><a href="#case-studies">Hardware</a> / <a href="#computing">Software</a> / <a href="#research">Research</a> / <a href="#be3090">BE 3090</a> / <a href="#be3100">BE 3100</a> / <a href="#other-work">Other work</a></nav>
+  <p class="meta tagline">Bioengineering BSE/MSE · University of Pennsylvania</p>
+  <p class="lead">I work on rehab devices, biosignals, and computer vision. At Penn, that's meant testing a shoulder brace on the bench and checking whether a robot can find the same person again after losing sight of them.</p>
+  <nav class="nav" aria-label="Portfolio sections">
+    <ul>
+      <li><a href="#case-studies">Projects</a></li>
+      <li><a href="#computing">Software</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#lab-work">Course lab work</a></li>
+      <li><a href="https://github.com/Chall523">GitHub</a></li>
+      <li><a href="mailto:hallco@engineering.upenn.edu">Email</a></li>
+    </ul>
+  </nav>
 </header>
 <main id="projects">
   <div id="project-grid">
   <section id="case-studies" aria-labelledby="devices">
-    <h2 id="devices">Medical devices and hardware</h2>
-    <p class="section-intro">In the brace, sensor placement changed the temperature reading. In the gripper, a bead could appear to compress before the jaws touched it. Both problems showed up on the bench.</p>
-    <article aria-labelledby="case-smartcuff">
+    <h2 id="devices">Selected projects</h2>
+    <article class="feature" aria-labelledby="case-smartcuff">
       <h3 id="case-smartcuff">SMART-Cuff: rotator cuff rehab brace</h3>
-      <p class="meta">Penn senior design · Team prototype · <code>Arduino</code>, <code>IMU</code>, <code>EMG</code></p>
-      <p>Our team built a brace prototype that records motion, muscle activity, and temperature. I designed press-fit, laser-cut enclosures for the sender and receiver and bench-tested the thermistor.</p>
-      <p>Moving the sensor or changing its contact changed the reading. I documented that in our design history file so we could check repeatability before interpreting the signal as a change in skin temperature. The brace has not been clinically validated.</p>
+      <p class="meta">Penn senior design · Wearable sensing</p>
+      <p>I designed the press-fit enclosures and bench-tested the thermistor for our team’s brace prototype, which measures motion, muscle activity, and temperature. Moving the sensor or changing its contact changed the reading, so I documented the placement issue before we interpreted temperature changes. The prototype has not been clinically validated.</p>
+      <figure>
+        <img src="images/smart-cuff-bench.webp" width="637" height="850" alt="SMART-Cuff breadboard with an Arduino, piezo buzzer, and red LED" decoding="async">
+        <figcaption>Bench test of the brace’s LED and buzzer feedback circuit.</figcaption>
+      </figure>
+      <details><summary>See the brace system diagram</summary>
       <figure>
         <a href="images/smart-cuff-system.svg"><img src="images/smart-cuff-system.svg" width="660" height="124" alt="Wearable motion, EMG, and temperature sensors feed an Arduino sender and receiver with readouts and feedback" loading="lazy" decoding="async"></a>
         <figcaption>System diagram redrawn from our senior design notes.</figcaption>
       </figure>
-      <figure>
-        <img src="images/smart-cuff-bench.webp" width="637" height="850" alt="SMART-Cuff breadboard with an Arduino, piezo buzzer, and red LED" decoding="async">
-        <figcaption>SMART-Cuff team prototype: bench setup for the LED and buzzer feedback circuit.</figcaption>
-      </figure>
+      </details>
     </article>
-    <article aria-labelledby="case-gripper">
+    <article class="feature" aria-labelledby="case-gripper">
       <h3 id="case-gripper">Robotic gripper for soft objects</h3>
-      <p class="meta">Biomechatronics · Team prototype · <code>CAD</code>, <code>servo control</code>, <code>computer vision</code></p>
-      <p>I iterated the jaw mechanism and worked on camera-based tracking of a water bead during grasping. The camera could pick out the bead, but its apparent width sometimes changed before the jaws touched it. Next test: compare free motion with a known squeeze before using the image measurement for feedback. <a href="https://github.com/Chall523/BE5700_Gripper">View gripper source</a>.</p>
+      <p class="meta">Biomechatronics · CAD and camera tracking</p>
+      <p>I iterated the jaw mechanism and used a camera to track a water bead during grasping. The bead sometimes looked narrower before the jaws touched it. Before using that signal for feedback, I’d compare free motion with a known squeeze. <a href="https://github.com/Chall523/BE5700_Gripper">View gripper source</a>.</p>
       <figure>
         <img src="images/gripper-bead-tracking.webp" width="1040" height="608" alt="Close-range camera view of a green bead between the gripper jaws, with an outline and measurement overlay" loading="lazy" decoding="async">
         <figcaption>Camera test with a water bead between the jaws. The compression readout is an image-based estimate, not a verified physical measurement.</figcaption>
       </figure>
     </article>
-    <h3>More embedded systems and signal processing</h3>
-    <ul>
-      <li><strong>Closed-loop heater (BE 5700):</strong> Built an Arduino temperature-control rig and compared P and PI control.</li>
-      <li><strong>Surface EMG filtering (BE 5700):</strong> Built a breadboard amplifier and filter circuit, then compared time-domain traces and spectra in MATLAB.</li>
-      <li><strong>Fetal-heart audio analysis (BE 5700):</strong> Compared raw and filtered classroom recordings and estimated heart rate from the audio. This was signal-processing coursework, not a fetal monitor.</li>
-    </ul>
-  </section>
-
-  <section id="computing">
-    <h2>Vision and health software</h2>
-    <p class="section-intro">With Peekabot, the same question moves into software: getting a detection back is not the same as getting the right person back.</p>
-    <article aria-labelledby="case-peekabot">
+    <article class="feature" aria-labelledby="case-peekabot">
       <h3 id="case-peekabot">Peekabot: visual target tracking</h3>
-      <p class="meta">Computer vision · Team project · <code>Python</code>, <code>YOLO</code>, <code>tracking</code></p>
-      <p>I set up trials for occlusion, re-entry, and distractors to distinguish getting a detection back from getting the right person back. I also prepared a doorway point cloud and checked that the adjacent wall showed up as an obstacle. The scene scale is approximate; the check did not validate route clearance.</p>
+      <p class="meta">Computer vision · Python and YOLO</p>
+      <p>I tested what happened when a person left the frame, passed behind an obstacle, or crossed paths with someone else. The key check was whether the tracker recovered the same person, not just another bounding box.</p>
+      <details><summary>See the tracking test and mapping notes</summary>
       <figure>
         <a href="images/peekabot-test-flow.svg"><img src="images/peekabot-test-flow.svg" width="660" height="124" alt="Enroll a target, interrupt the track, then check whether the original identity returns" loading="lazy" decoding="async"></a>
         <figcaption>Test design: a recovered bounding box is not necessarily the original target.</figcaption>
       </figure>
+      <p>I also prepared a doorway point cloud and checked that the adjacent wall showed up as an obstacle. The scale was approximate, so this did not validate route clearance.</p>
+      </details>
     </article>
+  </section>
+
+  <section id="computing">
+    <h2>More software projects</h2>
     <article>
       <h3>DIAlogue: diabetes education after discharge</h3>
       <p>Our team prototyped a chat interface and bench-tested common questions and rules for flagging urgent or uncertain cases. It has not been clinically validated.</p>
@@ -110,28 +126,31 @@
 
   <section id="research">
     <h2>Bioengineering research</h2>
-    <p class="section-intro">In orthopedic imaging, a segmentation is the start of a measurement, not just a labeled picture.</p>
     <article>
       <h3>Musculoskeletal imaging</h3>
       <p>At Penn Medicine’s Rajapakse Lab, I segment hip MRI scans to measure cartilage volume and prepare geometry for finite-element models. No patient data or images are posted here.</p>
     </article>
-    <p class="meta">Ongoing research. Unpublished lab data and patient images are not posted here.</p>
   </section>
   </div>
+  <section id="lab-work" aria-labelledby="lab-heading">
+    <h2 id="lab-heading">Course lab work</h2>
+    <p><a href="#dialysis">Dialysis</a> · <a href="#paper-microfluidics">Paper microfluidics</a> · <a href="#ecg-respiration">ECG and respiration</a> · <a href="#be5700">Embedded systems</a></p>
+  </section>
   <section id="be3090">
     <h2>BE 3090: Transport and neuroengineering</h2>
-    <p class="section-intro">Dialysis taught me to check a model against a time series. The neuroengineering labs asked what we could infer from a measured response.</p>
     <article id="dialysis">
       <h3>Dialysis mass transfer</h3>
       <p>Our team calibrated conductivity against NaCl standards, used it to estimate salt concentration over time, and fitted a mass-transfer model. We tested the model’s proposed conditions in two benchtop runs with saline surrogates, not patient samples.</p>
       <figure>
-        <a href="images/dialysis-analysis.svg"><img src="images/dialysis-analysis.svg" width="660" height="124" alt="Calibrate conductivity against salt standards, measure across time, and estimate mass transfer" loading="lazy" decoding="async"></a>
-        <figcaption>Analysis workflow for the bench dialysis experiment.</figcaption>
-      </figure>
-      <figure>
         <a href="images/dialysis-concentration.webp"><img src="images/dialysis-concentration.webp" width="1100" height="629" alt="Bench dialysis concentration over time, with uncertainty bounds and expected equilibrium" loading="lazy" decoding="async"></a>
         <figcaption>Actual team lab figure. Conductivity-derived concentration approached the expected equilibrium in the final saline experiment.</figcaption>
       </figure>
+      <details><summary>See the dialysis analysis workflow</summary>
+      <figure>
+        <a href="images/dialysis-analysis.svg"><img src="images/dialysis-analysis.svg" width="660" height="124" alt="Calibrate conductivity against salt standards, measure across time, and estimate mass transfer" loading="lazy" decoding="async"></a>
+        <figcaption>Analysis workflow for the bench dialysis experiment.</figcaption>
+      </figure>
+      </details>
     </article>
     <article id="engrams">
       <h3>Neural engrams and character recognition</h3>
@@ -149,7 +168,6 @@
 
   <section id="be3100">
     <h2>BE 3100: Fabrication, modeling, and biosignals</h2>
-    <p class="section-intro">These projects run from making and measuring a paper chip to building circuits that isolate a physiological signal and use it to control a device.</p>
     <article id="paper-microfluidics">
       <h3>Paper microfluidic device</h3>
       <p>Our team fabricated paper channels, imaged them under a microscope, and measured wetting and liquid travel. We compared channel widths to inform a branched design with different delivery times.</p>
@@ -157,10 +175,12 @@
         <a href="images/paper-microscopy.webp"><img src="images/paper-microscopy.webp" width="1080" height="810" alt="Microscopy grid comparing four fabricated paper-channel widths at three magnifications" loading="lazy" decoding="async"></a>
         <figcaption>Original team microscope images from the interim report, with channel widths and magnifications.</figcaption>
       </figure>
+      <details><summary>See the paper chip workflow</summary>
       <figure>
         <a href="images/paper-chip-flow.svg"><img src="images/paper-chip-flow.svg" width="660" height="124" alt="Fabricate channels, inspect under a microscope, then compare fluid travel" loading="lazy" decoding="async"></a>
         <figcaption>How fabrication and bench measurements informed the paper chip design.</figcaption>
       </figure>
+      </details>
     </article>
     <article id="gene-circuit-modeling">
       <h3>Gene-circuit and spatial modeling</h3>
@@ -180,6 +200,14 @@
     </article>
   </section>
 
+  <section id="be5700">
+    <h2>BE 5700: Embedded systems and signal processing</h2>
+    <ul>
+      <li><strong>Closed-loop heater:</strong> Built an Arduino temperature-control rig and compared P and PI control.</li>
+      <li><strong>Surface EMG filtering:</strong> Built a breadboard amplifier and filter circuit, then compared time-domain traces and spectra in MATLAB.</li>
+      <li><strong>Fetal-heart audio analysis:</strong> Compared raw and filtered classroom recordings and estimated heart rate from the audio. This was signal-processing coursework, not a fetal monitor.</li>
+    </ul>
+  </section>
   <section id="other-work">
     <h2>Other engineering work</h2>
     <ul id="more-work">
@@ -195,7 +223,7 @@
   </section>
 </main>
 <footer id="contact">
-  <p><a href="mailto:hallco@engineering.upenn.edu">Email</a> / <a href="https://github.com/Chall523">GitHub</a></p>
+  <p><a href="#top">Back to top</a> · <a href="mailto:hallco@engineering.upenn.edu">Email</a> · <a href="https://github.com/Chall523">GitHub</a></p>
 </footer>
 </body>
 </html>
