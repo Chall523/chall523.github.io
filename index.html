@@ -25,6 +25,10 @@
   figcaption { margin-top: .4rem; max-width: 65ch; color: var(--muted); font-size: .9rem; }
   .meta { color: var(--muted); font-size: .9rem; }
   .meta code { font-family: ui-monospace, monospace; font-size: .9em; }
+  .section-intro { max-width: 66ch; color: var(--muted); margin-bottom: 1.1rem; }
+  .start-here { max-width: 66ch; margin: 1rem 0 .7rem; }
+  .nav { margin-top: .7rem; }
+  article + article { margin-top: 1.5rem; }
   footer { margin-top: 2.5rem; padding-top: .7rem; border-top: 1px solid var(--rule); }
   @media (max-width: 40rem) { body { margin: 1.75rem auto; } }
 </style>
@@ -33,14 +37,16 @@
 <header id="about">
   <h1>Colin Hall</h1>
   <p>Bioengineering BSE/MSE, University of Pennsylvania</p>
-  <p>I build and test medical-device prototypes and write software for imaging, sensing, and biomechanics.</p>
+  <p>I build wearable devices and write software for imaging and motion tracking. My favorite part is figuring out whether the number on screen means what I think it does.</p>
   <p><a href="https://github.com/Chall523">GitHub</a> / <a href="mailto:hallco@engineering.upenn.edu">Email</a></p>
-  <p class="meta"><a href="#case-studies">Devices</a> / <a href="#computing">Computing</a> / <a href="#research">Research</a> / <a href="#be3090">BE 3090</a> / <a href="#be3100">BE 3100</a> / <a href="#other-work">Other work</a></p>
+  <p class="start-here"><strong>Start here:</strong> <a href="#case-smartcuff">SMART-Cuff</a> for wearable sensing, <a href="#case-gripper">the gripper</a> for prototyping, or <a href="#case-peekabot">Peekabot</a> for computer vision.</p>
+  <nav class="meta nav" aria-label="Portfolio sections"><a href="#case-studies">Hardware</a> / <a href="#computing">Software</a> / <a href="#research">Research</a> / <a href="#be3090">BE 3090</a> / <a href="#be3100">BE 3100</a> / <a href="#other-work">Other work</a></nav>
 </header>
 <main id="projects">
   <div id="project-grid">
   <section id="case-studies" aria-labelledby="devices">
     <h2 id="devices">Medical devices and hardware</h2>
+    <p class="section-intro">In the brace, sensor placement changed the temperature reading. In the gripper, a bead could appear to compress before the jaws touched it. Both problems showed up on the bench.</p>
     <article aria-labelledby="case-smartcuff">
       <h3 id="case-smartcuff">SMART-Cuff: rotator cuff rehab brace</h3>
       <p class="meta">Penn senior design · Team prototype · <code>Arduino</code>, <code>IMU</code>, <code>EMG</code></p>
@@ -64,6 +70,7 @@
         <figcaption>Camera test with a water bead between the jaws. The compression readout is an image-based estimate, not a verified physical measurement.</figcaption>
       </figure>
     </article>
+    <h3>More embedded systems and signal processing</h3>
     <ul>
       <li><strong>Closed-loop heater (BE 5700):</strong> Built an Arduino temperature-control rig and compared P and PI control.</li>
       <li><strong>Surface EMG filtering (BE 5700):</strong> Built a breadboard amplifier and filter circuit, then compared time-domain traces and spectra in MATLAB.</li>
@@ -73,6 +80,7 @@
 
   <section id="computing">
     <h2>Vision and health software</h2>
+    <p class="section-intro">With Peekabot, the same question moves into software: getting a detection back is not the same as getting the right person back.</p>
     <article aria-labelledby="case-peekabot">
       <h3 id="case-peekabot">Peekabot: visual target tracking</h3>
       <p class="meta">Computer vision · Team project · <code>Python</code>, <code>YOLO</code>, <code>tracking</code></p>
@@ -102,6 +110,7 @@
 
   <section id="research">
     <h2>Bioengineering research</h2>
+    <p class="section-intro">In orthopedic imaging, a segmentation is the start of a measurement, not just a labeled picture.</p>
     <article>
       <h3>Musculoskeletal imaging</h3>
       <p>At Penn Medicine’s Rajapakse Lab, I segment hip MRI scans to measure cartilage volume and prepare geometry for finite-element models. No patient data or images are posted here.</p>
@@ -110,7 +119,8 @@
   </section>
   </div>
   <section id="be3090">
-    <h2>BE 3090: Bioengineering laboratory projects</h2>
+    <h2>BE 3090: Transport and neuroengineering</h2>
+    <p class="section-intro">Dialysis taught me to check a model against a time series. The neuroengineering labs asked what we could infer from a measured response.</p>
     <article id="dialysis">
       <h3>Dialysis mass transfer</h3>
       <p>Our team calibrated conductivity against NaCl standards, used it to estimate salt concentration over time, and fitted a mass-transfer model. We tested the model’s proposed conditions in two benchtop runs with saline surrogates, not patient samples.</p>
@@ -138,7 +148,8 @@
   </section>
 
   <section id="be3100">
-    <h2>BE 3100: Bioengineering laboratory projects</h2>
+    <h2>BE 3100: Fabrication, modeling, and biosignals</h2>
+    <p class="section-intro">These projects run from making and measuring a paper chip to building circuits that isolate a physiological signal and use it to control a device.</p>
     <article id="paper-microfluidics">
       <h3>Paper microfluidic device</h3>
       <p>Our team fabricated paper channels, imaged them under a microscope, and measured wetting and liquid travel. We compared channel widths to inform a branched design with different delivery times.</p>
