@@ -1,141 +1,73 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Colin Hall's projects in bioengineering, medical devices, and computing.">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Colin Hall | Bioengineering</title>
 <style>
-  :root { color-scheme: light dark; --ink: #1f2328; --paper: #fff; --muted: #59636e; --rule: #d1d9e0; --link: #0969da; }
-  @media (prefers-color-scheme: dark) {
-    :root { --ink: #e6edf3; --paper: #0d1117; --muted: #a0abb8; --rule: #30363d; --link: #79b8ff; }
-  }
-  body { max-width: 48rem; margin: 3rem auto; padding: 0 1.25rem; color: var(--ink); background: var(--paper); font: 1rem/1.6 system-ui, sans-serif; overflow-wrap: break-word; }
-  h1, h2, h3 { line-height: 1.25; }
-  h1 { margin: 0 0 .3rem; font-size: clamp(2rem, 5vw, 2.65rem); letter-spacing: -.03em; }
-  h2 { border-bottom: 1px solid var(--rule); padding-bottom: .35rem; margin-top: 2.15rem; font-size: 1.4rem; }
-  h3 { margin: 1.45rem 0 .25rem; font-size: 1.05rem; }
-  p { margin: .5rem 0 .85rem; }
-  li { margin: .35rem 0; }
-  ul { padding-left: 1.35rem; }
-  a { color: var(--link); text-underline-offset: .12em; }
-  figure { margin: .9rem 0 1.2rem; }
-  figure a { display: inline-block; max-width: 100%; }
-  figure img { display: block; width: auto; max-width: 100%; height: auto; max-height: 27rem; border: 1px solid var(--rule); }
-  figcaption { margin-top: .4rem; max-width: 65ch; color: var(--muted); font-size: .9rem; }
-  .meta { color: var(--muted); font-size: .9rem; }
-  .nav { margin: 1rem 0; font-size: .95rem; }
-  .nav ul { display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; list-style: none; padding: 0; }
-  .nav li { margin: 0; }
-  .nav a { display: inline-block; padding: .3rem 0; }
-  .nav a:focus-visible, summary:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
-  .tagline { margin-top: 0; }
-  .lead { max-width: 60ch; }
-  .feature { padding: .5rem 0 .8rem; }
-  .feature + .feature { border-top: 1px solid var(--rule); }
-  .feature h3 { font-size: 1.18rem; }
-  .feature .meta { margin: .3rem 0 .7rem; }
-  .manuscripts { max-width: 64ch; }
-  .bench-photo { margin: .85rem 0 .55rem; }
-  .bench-photo img { box-sizing: border-box; max-width: 100%; width: auto; height: auto; }
-  .bench-photo--cuff img { max-height: 14rem; }
-  .bench-photo--gripper img { max-height: 13rem; }
-  .lab-index { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem 1.5rem; padding: 0; list-style: none; }
-  .lab-index li { margin: 0; }
-  .lab-index small { display: block; color: var(--muted); }
-  @media (min-width: 42rem) {
-    .project-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 15rem); align-items: start; gap: 1.75rem; }
-    .bench-photo { margin-top: .6rem; }
-  }
-  details { margin: .7rem 0 .35rem; }
-  summary { cursor: pointer; color: var(--link); width: fit-content; padding: .25rem 0; }
-  article + article { margin-top: 1.5rem; }
-  :target { scroll-margin-top: 1rem; }
-  footer { margin-top: 2.5rem; padding-top: .7rem; border-top: 1px solid var(--rule); }
-  @media (max-width: 40rem) {
-    body { margin: 1.35rem auto; padding: 0 1rem; }
-    h2 { margin-top: 1.7rem; }
-  }
-</style>
-</head>
-<body id="top">
-<header id="about">
-  <h1>Colin Hall</h1>
-  <p class="meta tagline">Bioengineering BSE/MSE · University of Pennsylvania</p>
-  <p class="lead">I’m a bioengineering student at Penn working on medical devices, orthopedic imaging, and computer vision. I also study potential treatments for a rare vascular disease in the Miner Lab.</p>
-  <p class="lead">Outside the lab, I lift and run. I finished the Philadelphia Marathon and have my eye on an IRONMAN 70.3. I like figuring out how to fuel long runs without giving up progress in the gym. That interest in lifting and nutrition is what got me started on <a href="#optilift">OptiLift</a>.</p>
-  <p class="lead">I also teach kids STEM and programming, and I’ve mentored student robotics teams.</p>
-  <nav class="nav" aria-label="Portfolio sections">
-    <ul>
-      <li><a href="#case-studies">Projects</a></li>
-      <li><a href="#research">Research</a></li>
-      <li><a href="#computing">Software</a></li>
-      <li><a href="#lab-work">Lab projects</a></li>
-      <li><a href="https://github.com/Chall523">GitHub</a></li>
-      <li><a href="mailto:hallco@engineering.upenn.edu">Email</a></li>
-    </ul>
-  </nav>
-</header>
-<main id="projects">
-  <div id="project-grid">
-  <section id="case-studies" aria-labelledby="devices">
-    <h2 id="devices">Selected projects</h2>
-    <article class="feature" aria-labelledby="case-smartcuff">
-      <h3 id="case-smartcuff">SMART-Cuff: rotator cuff rehab brace</h3>
-      <p class="meta">Wearable medical device</p>
-      <div class="project-body">
-        <div>
-          <p>A sensor-equipped shoulder brace for recovery after rotator cuff repair. The prototype measures upper-arm motion relative to the torso, records muscle activity and temperature at the shoulder, and can give feedback through a light and buzzer.</p>
-          <p>The goal is to flag shoulder movements or compensations that are hard to spot between physical therapy visits. This is a bench-tested prototype, not a clinically validated device.</p>
-        </div>
-      <figure class="bench-photo bench-photo--cuff">
-        <a href="images/smart-cuff-bench.webp" aria-label="Open full-size SMART-Cuff bench photo"><img src="images/smart-cuff-bench.webp" width="637" height="850" alt="SMART-Cuff breadboard with an Arduino, piezo buzzer, and red LED" decoding="async"></a>
-        <figcaption>Bench test of the brace’s LED and buzzer feedback circuit.</figcaption>
-      </figure>
-      </div>
-      <details><summary>See the brace system diagram</summary>
-      <figure>
-        <a href="images/smart-cuff-system.svg"><img src="images/smart-cuff-system.svg" width="660" height="124" alt="Wearable motion, EMG, and temperature sensors feed an Arduino sender and receiver with readouts and feedback" loading="lazy" decoding="async"></a>
-        <figcaption>The sensors send their readings to a receiver that can trigger feedback.</figcaption>
-      </figure>
-      </details>
-    </article>
-    <article class="feature" aria-labelledby="case-gripper">
-      <h3 id="case-gripper">Robotic gripper for soft objects</h3>
-      <p class="meta">Biomechatronics · CAD and camera tracking</p>
-      <div class="project-body">
-        <div>
-          <p>A motorized gripper that uses a camera to see how a soft object changes shape as its jaws close. Image processing outlines the object and estimates how much it compresses.</p>
-          <p>The goal is to help a robot handle fragile or soft items by watching the object itself, not just the position of its jaws. The water-bead demo estimates deformation; it does not measure grip force.</p>
-          <p><a href="https://github.com/Chall523/BE5700_Gripper">View gripper source</a></p>
-        </div>
-      <figure class="bench-photo bench-photo--gripper">
-        <a href="images/gripper-bead-tracking.webp" aria-label="Open full-size gripper camera frame"><img src="images/gripper-bead-tracking.webp" width="1040" height="608" alt="Close-range camera view of a green bead between the gripper jaws, with an outline and measurement overlay" loading="lazy" decoding="async"></a>
-        <figcaption>Camera frame from a bead-tracking test. The overlay is an estimate, not a verified measurement.</figcaption>
-      </figure>
-      </div>
-    </article>
-    <article class="feature" aria-labelledby="case-peekabot">
-      <h3 id="case-peekabot">Peekabot: visual target tracking</h3>
-      <p class="meta">Computer vision · Python and YOLO</p>
-      <p>A vision system for a mobile robot that follows one selected person. A camera detects people in each frame, and an appearance model helps match the selected person across frames, including after a brief obstruction or when another person enters view.</p>
-      <p>Following the same person matters in shared spaces: detecting someone nearby is not enough if the robot has lost its intended target.</p>
-      <details><summary>Tracking and mapping diagram</summary>
-      <figure>
-        <a href="images/peekabot-test-flow.svg"><img src="images/peekabot-test-flow.svg" width="660" height="124" alt="Enroll a target, interrupt the track, then check whether the original identity returns" loading="lazy" decoding="async"></a>
-        <figcaption>Test design: a recovered bounding box is not necessarily the original target.</figcaption>
-      </figure>
-      <p>A mapping prototype also uses a 3D point cloud to represent walls and openings around the robot. This is separate from verifying that a route is safe to drive.</p>
-      </details>
-    </article>
-    <article class="feature" id="airalux">
-      <h3>Digital incentive spirometer</h3>
-      <p class="meta">Airalux Medical · Respiratory device R&amp;D</p>
-      <p>A breathing exerciser designed for patients recovering from surgery. It measures breathing exercises and is designed to send session data to a dashboard, so clinicians can see when patients use the device and review their progress between checks. <a href="https://www.sbir.gov/awards/219800">NIH project summary</a>.</p>
-    </article>
-  </section>
+*{box-sizing:border-box}
+body{margin:auto;padding:0 5%;max-width:1320px;background:#fbfbf9;color:#172335;font:17px/1.58 system-ui,sans-serif}
+a{color:#1656af;text-underline-offset:4px}
+header,nav,footer,.bar{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap}
+header,footer{font-size:15px;padding:22px 0;border-bottom:1px solid #c8cfd1}
+header a,.card{text-decoration:none;color:inherit}
+header a:hover,.card:hover h3,summary:hover{color:#1559c4}
+header>a{font-weight:750;font-size:18px;letter-spacing:-.5px}
+header b{color:#1559c4}
+h1,h2,h3{line-height:1.14;margin:0;letter-spacing:-.04em}
+h1{font-size:clamp(42px,5vw,68px);font-weight:650;letter-spacing:-.057em}
+.intro{padding:44px 0 35px}
+.intro p{font-size:clamp(18px,1.7vw,23px);max-width:64ch;margin:12px 0 0;line-height:1.46;color:#455362}
+h2{font-size:28px;margin-bottom:20px}h3{font-size:21px;margin:24px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 24px}
+.card div{overflow:hidden;aspect-ratio:1.24;background:#e7ebee;border-radius:6px}
+.card img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.card:hover img{transform:scale(1.035)}
+.card h3{margin-top:15px;font-size:22px;display:flex;justify-content:space-between;gap:5px}
+.card span{font-weight:400;color:#1559c4}
+.card p{font-size:16px;line-height:1.45;margin:0;color:#53606c}
+.map img{object-fit:contain;background:#111214}
+.dialogue img{object-position:top}
+.story,.notes{max-width:850px;margin:auto}
+.story{display:none;padding:36px 0}
+.story:target{display:block}
+body:has(.story:target) .home{display:none}
+.story h1{font-size:clamp(34px,5vw,54px);margin:28px 0}
+.story p{max-width:69ch}
+.story>p:first-of-type{font-size:20px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+figure{margin:24px 0}
+img,video{max-width:100%;height:auto;display:block;border-radius:5px;margin:auto}
+figure img,video{max-height:540px}
+.pair img,.pair video{width:100%;aspect-ratio:1/1;object-fit:contain;background:#eceeea}
+figcaption,.meta{font-size:14px;color:#53606c;margin:8px 0}
+section:not(#case-studies),.notes>article{border-top:1px solid #c8cfd1;padding-top:26px;margin-top:54px}
+summary,.back{color:#1656af;cursor:pointer;font-weight:550}
+details{padding:15px 0;border-bottom:1px solid #d7dcdd}
+.lab-index{padding-left:20px}.lab-index small{display:block}
+footer{border-top:1px solid #c8cfd1;margin-top:55px}
+:target{scroll-margin-top:22px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){header,nav,footer{gap:12px;font-size:14px}header{padding:15px 0}.intro{padding:27px 0}.grid,.pair{grid-template-columns:1fr;gap:28px}.pair{gap:0}.pair figure{margin:12px 0}.card h3{margin-top:12px}h2{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.card:hover img{transform:none}}
 
-  <section id="research">
+.personal{display:grid;grid-template-columns:3fr 5.33fr;gap:16px}
+.personal figure{margin:0 0 6px}
+.personal img{width:100%;max-height:none}
+.personal figcaption{font-size:13px}
+header>a{font-size:16px}
+.notes{margin-top:44px}
+.notes h3{font-size:19px}
+.notes section{margin-top:34px}
+@media(max-width:600px){.personal{gap:9px}.personal figcaption{font-size:12px}header nav{width:100%;justify-content:space-between}}
+</style></head>
+<body id="top"><header><a href="#top">Bioengineering at Penn<b></b></a><nav><a href="#case-studies">Projects</a><a href="#about">About</a><a href="#research">Research</a><a href="#lab-work">More</a><a href="mailto:hallco@engineering.upenn.edu">Email →︎</a></nav></header>
+<main><div class="home" id="projects">
+<div class="intro"><h1>Colin Hall</h1>
+<p>I’m Colin Hall, a BSE/MSE student at Penn. I build medical devices and computer vision systems to study how people move.</p></div>
+<section id="case-studies"><h2 id="devices">Selected projects</h2><div class="grid" id="project-grid"><a class="card brace" href="#case-smartcuff"><div><img src="gallery/brace.webp" alt=""></div><h3>SMART-Cuff <span aria-hidden="true">→︎</span></h3><p>A shoulder brace that flags movement during rotator cuff recovery.</p></a><a class="card gripper" href="#case-gripper"><div><img src="gallery/gripper.webp" alt=""></div><h3>Vision-guided gripper <span aria-hidden="true">→︎</span></h3><p>Eye and hand gestures control a gripper built for fragile objects.</p></a><a class="card claw" href="#emg-claw"><div><img src="gallery/claw.webp" alt=""></div><h3>Muscle-controlled claw <span aria-hidden="true">→︎</span></h3><p>Flex to rotate the arm, relax to stop it, then lower the magnet.</p></a><a class="card map" href="#case-peekabot"><div><img src="gallery/map.webp" alt=""></div><h3>Peekabot <span aria-hidden="true">→︎</span></h3><p>Tracking one person through a room and finding them again after they disappear.</p></a><a class="card estimate" href="#hand-pose"><div><img src="gallery/estimate.webp" alt=""></div><h3>Hand pose estimation <span aria-hidden="true">→︎</span></h3><p>A neural network locates 21 hand joints from a single image.</p></a><a class="card dialogue" href="#dialogue"><div><img src="gallery/dialogue.webp" alt=""></div><h3>DIAlogue <span aria-hidden="true">→︎</span></h3><p>A diabetes education assistant for the first month home on insulin.</p></a></div></section>
+<div class="notes"><section id="about"><h2>About me</h2>
+<div class="personal"><figure><img src="gallery/finish.webp" alt="Wrapped in a finisher’s blanket after the Philadelphia Marathon"><figcaption>Philadelphia Marathon finish</figcaption></figure>
+<figure><img src="gallery/team.webp" alt="Five members of the SMART-Cuff team together at the lab bench"><figcaption>Our SMART-Cuff team at Penn</figcaption></figure></div>
+<p>Training for the Philadelphia Marathon got me thinking about how to fuel long runs while still making progress in the gym. I built <a href="#optilift">OptiLift</a> to compare my meals and workouts. Next up on my wish list is an IRONMAN 70.3.</p>
+<p>I also teach kids programming and have mentored student robotics teams.</p></section><section id="research">
     <h2>Research and manuscripts</h2>
     <article id="miner-lab">
       <h3><a href="https://www.med.upenn.edu/minerlab/">Miner Lab</a> · Penn Medicine</h3>
@@ -154,77 +86,67 @@
     </div>
   </section>
 
-  <section id="computing">
-    <h2>Software</h2>
-    <article>
-      <h3>DIAlogue: diabetes education after discharge</h3>
-      <p>A chat prototype for people newly diagnosed with diabetes and discharged from the hospital. It answers common questions about day-to-day care and flags urgent or uncertain situations for follow-up instead of guessing. It is an education prototype, not a substitute for clinical advice.</p>
-    </article>
-    <article id="hand-pose">
-      <h3>Hand pose estimation</h3>
-      <p>A computer-vision model that locates 21 points on a hand from a single image. It converts a photo into joint coordinates for applications such as gesture recognition or motion analysis.</p>
-      <figure>
-        <a href="images/hand-pose-loss.png"><img src="images/hand-pose-loss.png" width="689" height="390" alt="Training and validation heatmap loss over twenty epochs" loading="lazy" decoding="async"></a>
-        <figcaption>Training and validation loss for the hand-keypoint model.</figcaption>
-      </figure>
-    </article>
+  <section id="lab-work" aria-labelledby="lab-heading">
+    <h2 id="lab-heading">More projects</h2>
+    </section>
+  <details id="airalux">
+      <summary>Airalux Medical · Digital incentive spirometer</summary>
+      <p>A breathing exerciser designed for patients recovering from surgery. It measures breathing exercises and is designed to send session data to a dashboard, so clinicians can see when patients use the device and review their progress between checks. <a href="https://www.sbir.gov/awards/219800">NIH project summary</a>.</p>
+    </details>
+  <details id="computing">
+    <summary>OptiLift and imaging research</summary>
     <article id="optilift">
       <h3>OptiLift</h3>
-      <p>OptiLift puts lifting and nutrition logs on the same timeline. It imports workout and food spreadsheets, calculates how much weight you moved across sets and reps, and plots that against what you ate. It’s a way to explore whether changes in fueling line up with changes in training, not a meal planner. <a href="https://github.com/Chall523/optilift">View source</a>.</p>
+      <p>I built OptiLift to answer a question from my own training. When I eat more, do I also move more weight in the gym? The Python program imports food and workout logs, calculates lifting volume from sets, reps, and weight, and plots the two records on the same timeline. <a href="https://github.com/Chall523/optilift">View source</a>.</p>
     </article>
-  </section>
-  </div>
-  <section id="lab-work" aria-labelledby="lab-heading">
-    <h2 id="lab-heading">Lab projects</h2>
-    <ul class="lab-index">
-      <li><a href="#be3090">Transport and neuroengineering</a><small><a href="#dialysis">Dialysis</a>, stimulation, and muscle control</small></li>
-      <li><a href="#be3100">Microfluidics and biosignals</a><small><a href="#paper-microfluidics">Paper devices</a>, modeling, and <a href="#ecg-respiration">cardiorespiratory signals</a></small></li>
-      <li><a href="#be5700">Embedded systems</a><small>Temperature control and signal processing</small></li>
-      <li><a href="#other-work">Other devices and models</a><small>Spectrophotometry, biomechanics, and robotics</small></li>
-    </ul>
-  </section>
-  <section id="be3090">
-    <h2>Transport and neuroengineering</h2>
+  <article id="hip-imaging-review">
+      <h3>Reading pediatric hip X-rays</h3>
+      <p>In a review of <a href="https://doi.org/10.1016/j.isci.2025.114372">Chen and colleagues’ study</a>, I presented how a detection model marks possible fractures on X-rays. I focused on two errors that matter to a reader reviewing the image. A normal growth plate can look like a break, and a subtle fracture can go unmarked.</p>
+    </article>
+    </details>
+  <details id="be3090">
+    <summary>Transport and neuroengineering</summary>
     <article id="dialysis">
       <h3>Dialysis mass transfer</h3>
-      <p>A benchtop dialysis setup that uses conductivity to track how quickly salt moves across a membrane. The concentration readings feed a model that predicts how the system approaches equilibrium. Saline stands in for patient samples, letting the experiment isolate the physics of solute removal.</p>
+      <p>How much fluid would bring a salt solution to a target concentration? We calibrated a conductivity probe and used five runs to model salt transfer across a dialysis membrane. Saline stood in for blood.</p>
+      <figure><img src="gallery/dialysis.webp" alt="The benchtop dialysis setup uses saline to model solute transport."><figcaption>The benchtop dialysis setup uses saline to model solute transport.</figcaption></figure><p>We chose 29 mL of dialysate for a 20 mL sample. In the demonstration, the sample fell from 0.057 M to the target of 0.038 M in about 42 minutes. The starting concentration accounted for nearly half the uncertainty in the model.</p>
       <figure>
-        <a href="images/dialysis-concentration.webp"><img src="images/dialysis-concentration.webp" width="1100" height="629" alt="Bench dialysis concentration over time, with uncertainty bounds and expected equilibrium" loading="lazy" decoding="async"></a>
+        <a href="images/dialysis-concentration.webp"><img src="images/dialysis-concentration.webp" width="1100" height="629" alt="Bench dialysis concentration over time, with uncertainty bounds and expected equilibrium" decoding="async"></a>
         <figcaption>Salt concentration over time in the benchtop dialysis system.</figcaption>
       </figure>
       <details><summary>See the dialysis analysis workflow</summary>
       <figure>
-        <a href="images/dialysis-analysis.svg"><img src="images/dialysis-analysis.svg" width="660" height="124" alt="Calibrate conductivity against salt standards, measure across time, and estimate mass transfer" loading="lazy" decoding="async"></a>
+        <a href="images/dialysis-analysis.svg"><img src="images/dialysis-analysis.svg" width="660" height="124" alt="Calibrate conductivity against salt standards, measure across time, and estimate mass transfer" decoding="async"></a>
         <figcaption>Analysis workflow for the bench dialysis experiment.</figcaption>
       </figure>
       </details>
     </article>
     <article id="engrams">
       <h3>Neural engrams and character recognition</h3>
-      <p>A simulation that stores letter patterns in a network and attempts to recover them from activity in the remaining nodes. Random and targeted node loss illustrate how different types of damage affect recall in a simplified model.</p>
+      <p>We decoded letters from simulated patterns of neurons firing, then removed neurons to see which patterns survived. Recall appeared to drop more abruptly when we removed the most active neurons first. The difference from random removal was inconclusive (p = 0.065).</p>
     </article>
     <article id="fes">
       <h3>Functional electrical stimulation</h3>
-      <p>A lab study of how electrical stimulation produces joint movement. Video measurements relate the movement to changes in stimulation strength and frequency, a basic question in designing systems that assist movement.</p>
+      <p>We measured leg movement on video across six stimulation frequencies and three amplitudes in four cockroach leg preparations. At higher frequencies, we expected the leg to extend. Instead it often contracted or barely moved. Even the left and right legs responded differently, making a single control setting unreliable.</p>
     </article>
     <article id="whack-a-roach">
       <h3>Whack-a-Roach biohybrid interface</h3>
-      <p>A game that uses electrical activity from a player’s muscles as an input. A servo aims the mechanism, and a force sensor registers hits. It demonstrates how a wearable signal can replace a conventional controller.</p>
+      <p>Players flex a biceps muscle to aim at a lit target and press a force sensor to trigger a cockroach leg. We smoothed the muscle signal to steady the aim and adjusted the scoring window after testing with four players. The game had to account for the delay between a command and the leg moving.</p>
     </article>
-  </section>
+  </details>
 
-  <section id="be3100">
-    <h2>Microfluidics and biosignals</h2>
+  <details id="be3100">
+    <summary>Microfluidics and biosignals</summary>
     <article id="paper-microfluidics">
       <h3>Paper microfluidic device</h3>
-      <p>A paper chip that moves liquid by capillary action, without a pump. Its branched channels use different widths to control when liquid arrives at each outlet, a useful principle for low-cost assays that need timed steps.</p>
+      <p>We designed a paper chip that delivers liquid to different chambers at different times without a pump. We compared four channel widths under a microscope and tested how far liquid traveled. A 2.5 mm channel gave consistent early delivery. A 1.5 mm branch fit between the first chambers and split to feed two more together.</p>
       <figure>
-        <a href="images/paper-microscopy.webp"><img src="images/paper-microscopy.webp" width="1080" height="810" alt="Microscopy grid comparing four fabricated paper-channel widths at three magnifications" loading="lazy" decoding="async"></a>
+        <a href="images/paper-microscopy.webp"><img src="images/paper-microscopy.webp" width="1080" height="810" alt="Microscopy grid comparing four fabricated paper-channel widths at three magnifications" decoding="async"></a>
         <figcaption>Microscope images of the fabricated channels at several widths and magnifications.</figcaption>
       </figure>
       <details><summary>See the paper chip workflow</summary>
       <figure>
-        <a href="images/paper-chip-flow.svg"><img src="images/paper-chip-flow.svg" width="660" height="124" alt="Fabricate channels, inspect under a microscope, then compare fluid travel" loading="lazy" decoding="async"></a>
+        <a href="images/paper-chip-flow.svg"><img src="images/paper-chip-flow.svg" width="660" height="124" alt="Fabricate channels, inspect under a microscope, then compare fluid travel" decoding="async"></a>
         <figcaption>How fabrication and bench measurements informed the paper chip design.</figcaption>
       </figure>
       </details>
@@ -235,42 +157,87 @@
     </article>
     <article id="ecg-respiration">
       <h3>ECG and respiration signal conditioning</h3>
-      <p>An analog circuit that separates electrical activity from the heart and slower changes associated with breathing into two readable signals. The distinction matters when more than one physiological process contributes to a recording.</p>
+      <p>We separated heartbeats and breathing from a recording, then compared beat timing before and after filtering. A 5–40 Hz filter made the peaks used to time each beat easier to identify. We also set a minimum gap between peaks so a single beat would be less likely to count twice.</p>
       <figure>
-        <a href="images/ecg-respiration.svg"><img src="images/ecg-respiration.svg" width="660" height="124" alt="A differential signal feeds separate cardiac and respiration signal paths" loading="lazy" decoding="async"></a>
+        <a href="images/ecg-respiration.svg"><img src="images/ecg-respiration.svg" width="660" height="124" alt="A differential signal feeds separate cardiac and respiration signal paths" decoding="async"></a>
         <figcaption>Separate filter paths for cardiac and breathing signals. Not a diagnostic device.</figcaption>
       </figure>
     </article>
-    <article id="emg-claw">
-      <h3>EMG-controlled claw machine</h3>
-      <p>A claw machine that turns a muscle contraction into a control signal. The Arduino and Raspberry Pi connect the recorded signal to the claw mechanism, while a desktop interface shows muscle activity and machine state.</p>
+    <article id="effort-watch">
+      <h3>Smartwatch for training effort</h3>
+      <p>Our prototype paired a pulse sensor with muscle electrodes to compare heart rate with local muscle effort during exercise. Across six paired readings, heart rate differed from a Garmin Forerunner 235 by about 5% on average. The muscle signal agreed with the wearer’s high or low effort rating in seven of nine trials.</p>
     </article>
-  </section>
+    </details>
 
-  <section id="be5700">
-    <h2>Embedded systems and signal processing</h2>
+  <details id="be5700">
+    <summary>Embedded systems and signal processing</summary>
     <ul>
       <li><strong>Closed-loop heater:</strong> Uses a temperature sensor to adjust heater power and hold a set point automatically. The rig compares two common feedback controllers.</li>
       <li><strong>Surface EMG filtering:</strong> Amplifies weak electrical activity from muscle and filters other frequencies so the signal is easier to interpret or use as an input.</li>
       <li><strong>Fetal-heart audio analysis:</strong> Filters classroom audio recordings and estimates beat rate from the sound. It illustrates audio-based signal processing, not clinical monitoring.</li>
     </ul>
-  </section>
-  <section id="other-work">
-    <h2>Other engineering work</h2>
+  </details>
+  <details id="other-work">
+    <summary>Other engineering work</summary>
     <ul id="more-work">
       <li><strong>Portable spectrophotometer:</strong> Measures how much light a sample absorbs and displays the reading on a small screen. Calibration standards turn the optical reading into a quantitative bench measurement.</li>
       <li><strong>Skin biomechanics:</strong> Tracks how a tissue sample stretches under load to relate local deformation to its measured mechanical response.</li>
       <li><strong>Tendon repair scaffolds:</strong> A literature review of how scaffold materials and structure might support tendon repair. No device was fabricated.</li>
       <li><strong>Swerve-drive robotics:</strong> Drive software lets a robot change its direction of travel independently of where it faces. This work also included mentoring student teams.</li>
     </ul>
-  </section>
-  <section id="method">
-    <h2>Tools</h2>
-    <p>Python, MATLAB, PyTorch, C++, Arduino, ESP32, SolidWorks, Onshape, and Fiji/ImageJ.</p>
-  </section>
-</main>
-<footer id="contact">
-  <p><a href="#top">Back to top</a> · <a href="mailto:hallco@engineering.upenn.edu">Email</a> · <a href="https://github.com/Chall523">GitHub</a></p>
-</footer>
-</body>
-</html>
+  </details>
+  </div></div><article class="story" id="case-smartcuff"><a class="back" href="#case-studies">← All projects</a><h1>SMART-Cuff</h1><p>I worked on the temperature circuit, integrated sensors, and helped develop the signal processing and alert logic.</p>
+        <div class="pair"><figure><img src="gallery/brace.webp" alt="The shoulder brace and its receiver during a fitting."><figcaption>The shoulder brace and its receiver during a fitting.</figcaption></figure><figure><img src="gallery/electrodes.webp" alt="Testing the muscle sensors on the upper arm."><figcaption>Testing the muscle sensors on the upper arm.</figcaption></figure></div><p>After rotator cuff repair, a patient can raise their arm by leaning their torso. Our brace compares motion at the upper arm and torso, tracks muscle activity and skin temperature, and signals when a reading crosses a set limit.</p>
+          <figure><video preload="none" controls playsinline poster="gallery/motion.jpg" src="gallery/motion.mp4" aria-label="The red light turns on as the arm passes the 35° limit set for this demo. Silent, 17 seconds."></video><figcaption>The red light turns on as the arm passes the 35° limit set for this demo. Silent, 17 seconds.</figcaption></figure><p>Across 40 pilot trials with two users, the alerts agreed with the expected response 92.5% to 100% of the time, depending on the signal. We tested whether the electronics responded to preset limits. Whether those limits predict injury remains an open question.</p>
+      <details><summary>Sensor results and system diagram</summary>
+      <p>Alert accuracy by signal was 100% for arm angle and temperature, 97.5% for muscle activity, 95% for angular velocity, and 92.5% for acceleration deviation.</p>
+      <figure>
+        <a href="images/smart-cuff-system.svg"><img src="images/smart-cuff-system.svg" width="660" height="124" alt="Wearable motion, EMG, and temperature sensors feed an Arduino sender and receiver with readouts and feedback" decoding="async"></a>
+        <figcaption>The sensors send their readings to a receiver that can trigger feedback.</figcaption>
+      </figure>
+      </details>
+    <a class="back" href="#case-studies">← All projects</a></article><article class="story" id="case-gripper"><a class="back" href="#case-studies">← All projects</a><h1>Vision-guided gripper</h1><p>How do you pick up a soft object without crushing it? Our team built a gripper that takes commands from eye movements and hand gestures. A camera measures the width of a water bead so the controller can choose how far to close the jaws.</p>
+          <div class="pair"><figure><img src="gallery/gripper.webp" alt="The assembled gripper with its overhead motor and camera."><figcaption>The assembled gripper with its overhead motor and camera.</figcaption></figure><figure>
+        <video controls playsinline preload="none" poster="images/gripper-rig.jpg" aria-label="Gripper bench test" src="images/gripper.mp4"></video>
+        <figcaption>Bench test of the motorized gripper. Watch the jaws hold a small yellow bead above the platform (11 seconds, silent).</figcaption>
+      </figure>
+      </div><p>We lifted beads of several sizes, but larger beads were harder to hold steady. We calibrated the motor at three bead widths and estimated the closing angle for sizes in between.</p>
+          <figure><video preload="none" controls playsinline poster="gallery/diameter.jpg" src="gallery/diameter.mp4" aria-label="The camera measures bead width and estimates a servo angle. The motors are disconnected during calibration. Silent, 19 seconds."></video><figcaption>The camera measures bead width and estimates a servo angle. The motors are disconnected during calibration. Silent, 19 seconds.</figcaption></figure><figure><img src="gallery/assembly.webp" alt="The CAD assembly, exploded view, internal mechanism and finished build."><figcaption>The CAD assembly, exploded view, internal mechanism and finished build.</figcaption></figure><details><summary>Why we redesigned the gripper</summary>
+        <p>The gear slipped out of engagement and the moving finger bent under load. We shifted the motor, raised the guides to hold the teeth together, and reinforced the finger mount.</p>
+        <figure><a href="images/rack.png"><img src="images/rack.png" alt="Four rack designs showing an upper guide, longer finger mount and lower reinforcement"></a>
+        <figcaption>From left to right, the sliding rack gained a guide, a longer mount, and a lower support.</figcaption></figure>
+      </details>
+    <p><a href="https://github.com/Chall523/BE5700_Gripper">View gripper source</a></p>
+        <a class="back" href="#case-studies">← All projects</a></article><article class="story" id="emg-claw"><a class="back" href="#case-studies">← All projects</a><h1>Muscle-controlled claw</h1><p>Flexing a muscle rotates the arm. Relaxing stops it, and a button lowers a magnetic claw to collect a token. My role covered claw assembly and integrating the muscle-sensing circuit with the motors.</p>
+      <div class="pair"><figure><img src="gallery/claw.webp" alt="The assembled arcade cabinet and control screen."><figcaption>The assembled arcade cabinet and control screen.</figcaption></figure><figure><img src="gallery/tokens.webp" alt="The magnetic pickup arm and prize tokens."><figcaption>The magnetic pickup arm and prize tokens.</figcaption></figure></div><p>Across three players, the motor started on 32 of 33 intended flexes and stayed still on all 33 rest trials. We scored the motor response separately from whether the player won a prize.</p>
+      <figure><img src="gallery/housing.webp" alt="The enclosure design leaves room for the display and electronics."><figcaption>The enclosure design leaves room for the display and electronics.</figcaption></figure><a class="back" href="#case-studies">← All projects</a></article><article class="story" id="case-peekabot"><a class="back" href="#case-studies">← All projects</a><h1>Peekabot</h1><p>If two people cross paths, a camera can keep tracking a person while losing the one you selected. I worked on short-term tracking, remembering the target, predicting motion, and annotating webcam tests.</p>
+      <figure><img src="gallery/tracking.webp" alt="A webcam trial alongside the planning map."><figcaption>A webcam trial alongside the planning map.</figcaption></figure><p>In nine early trials where the person disappeared and returned, Peekabot eventually found them each time. Twice it first confirmed the wrong person. That distinction shaped how we scored recovery.</p>
+      <figure><img src="gallery/map.webp" alt="Peekabot’s interface shows the reconstructed room and a top-down map."><figcaption>Peekabot’s interface shows the reconstructed room and a top-down map.</figcaption></figure><p>We then used a room map and the person’s recent movement to suggest where to look next. Across three selected trials, a suggestion took 1.41 seconds on average after tracking was lost. The camera stayed fixed, so the benefit of moving it remains untested.</p>
+      <details><summary>Tracking and mapping diagram</summary>
+      <figure>
+        <a href="images/peekabot-test-flow.svg"><img src="images/peekabot-test-flow.svg" width="660" height="124" alt="Enroll a target, interrupt the track, then check whether the original identity returns" decoding="async"></a>
+        <figcaption>Test design: a recovered bounding box is not necessarily the original target.</figcaption>
+      </figure>
+      </details>
+    <a class="back" href="#case-studies">← All projects</a></article><article class="story" id="hand-pose"><a class="back" href="#case-studies">← All projects</a><h1>Hand pose estimation</h1><div class="pair"><figure><img src="gallery/estimate.webp" alt="Model prediction on a test image from Ego-Exo4D."><figcaption>Model prediction on a test image from Ego-Exo4D.</figcaption></figure><figure><img src="gallery/labels.webp" alt="Reference labels for the same frame. Compare the wrist and fingertips."><figcaption>Reference labels for the same frame. Compare the wrist and fingertips.</figcaption></figure></div><p>I trained a small U-Net for 20 epochs to locate 21 hand joints in a cropped image. Each output map highlights where the model expects one joint to be. In test images it often captured the overall pose while missing a fingertip or shifting the wrist. Those errors matter if you want to measure how far a finger bends during a rehab exercise.</p>
+      <figure>
+        <a href="images/hand-pose-loss.png"><img src="images/hand-pose-loss.png" width="689" height="390" alt="Training and validation heatmap loss over twenty epochs" decoding="async"></a>
+        <figcaption>Training and validation loss for the hand-keypoint model.</figcaption>
+      </figure>
+    <a class="back" href="#case-studies">← All projects</a></article><article class="story" id="dialogue"><a class="back" href="#case-studies">← All projects</a><h1>DIAlogue</h1><p>Our team built a chat assistant for people starting insulin after a hospital stay. It screens for urgent concerns first, then directs routine questions to reviewed education materials. A nurse can review a summary of each guided check-in.</p>
+      <figure><img src="gallery/chat.webp" alt="A simulated conversation in the patient portal prototype."><figcaption>A simulated conversation in the patient portal prototype.</figcaption></figure><p>In scripted tests, DIAlogue routed all 42 education questions correctly, flagged 10 emergency and 15 nurse-line scenarios, and declined all 10 requests for dosing advice. These were simulated conversations. Patient outcomes remain untested.</p>
+    <figure><img src="gallery/dialogue.webp" alt="The demo offers common questions and a free-text option."><figcaption>The demo offers common questions and a free-text option.</figcaption></figure><a class="back" href="#case-studies">← All projects</a></article></main>
+<footer id="contact"><a href="#top">Back to top ↑</a><nav><a href="https://github.com/Chall523">GitHub →︎</a><a href="mailto:hallco@engineering.upenn.edu">hallco@engineering.upenn.edu</a></nav></footer>
+<script>
+function navigate(){
+  document.querySelectorAll('video').forEach(video=>video.pause());
+  const target=document.getElementById(location.hash.slice(1));
+  if(!target)return;
+  const group=target.closest('details');
+  if(group)group.open=true;
+  if(target.classList.contains('story'))window.scrollTo(0,0);
+  else target.scrollIntoView();
+}
+addEventListener('hashchange',navigate);
+if(location.hash)navigate();
+</script></body></html>
